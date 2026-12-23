@@ -13,24 +13,6 @@ html {
     scroll-behavior: smooth;
   }
 }
-/* Touch screens use the browser's own magnetic scroll: it is the smoothest there. Laptops use motion/magnet.ts. */
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y mandatory;
-  }
-  main > section:not(.flight, .passport, .film),
-  .footer {
-    scroll-snap-align: start;
-  }
-  .footer {
-    scroll-snap-align: start end;
-  }
-  .stop,
-  .flight-top {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-}
 main > section,
 main [id],
 .footer {

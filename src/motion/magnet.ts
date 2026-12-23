@@ -4,18 +4,18 @@ const NEXT = ['ArrowDown', 'PageDown', ' '];
 const BACK = ['ArrowUp', 'PageUp'];
 
 /**
- * Magnetic scrolling for mouse, trackpad and keyboard: one small scroll carries the page
- * to the next section, or to the next stop inside the flight and the passport.
- * Touch screens get the same from CSS scroll snapping, see base.css.
+ * Magnetic scrolling: one small scroll, swipe or key press carries the page to the next
+ * section, or to the next stop inside the flight and the passport.
  */
 export function magnet(root: HTMLElement) {
-  if (calm() || matchMedia('(pointer: coarse)').matches) return () => {};
+  if (calm()) return () => {};
   const events = new AbortController();
   const { signal } = events;
   let raf = 0;
   let share = 1;
   let lastWheel = 0;
   let lastSize = 0;
+  let goal = 0;
 
   function restingPoints() {
     const vh = innerHeight;
@@ -29,13 +29,18 @@ export function magnet(root: HTMLElement) {
     root.querySelectorAll<HTMLElement>('main > section:not(.flight, .film), footer').forEach((el) => {
       const top = add(el);
       // a section taller than the screen also stops on its last lines
-      if (!el.querySelector('.stop') && el.offsetHeight > vh * 1.1) points.push(top + el.offsetHeight - vh + 40);
+      if (!el.querySelector('.stop') && el.offsetHeight > vh + 16) points.push(top + el.offsetHeight - vh + 40);
     });
-    return points.map((y) => Math.max(0, Math.min(points[1], Math.round(y)))).sort((a, b) => a - b);
+    const end = points[1];
+    return points
+      .map((y) => Math.max(0, Math.min(end, Math.round(y))))
+      .filter((y) => y === end || end - y > 60)
+      .sort((a, b) => a - b);
   }
 
   function glide(to: number) {
     cancelAnimationFrame(raf);
+    goal = to;
     const start = scrollY;
     const begin = performance.now();
     const time = 520 + Math.min(280, Math.abs(to - start) * 0.35);
@@ -49,14 +54,15 @@ export function magnet(root: HTMLElement) {
     raf = requestAnimationFrame(step);
   }
 
-  function go(direction: 1 | -1) {
-    const y = scrollY;
+  /** One step on from `y`, where the page rested. A long swipe may already be further than that step. */
+  function go(direction: 1 | -1, y = scrollY) {
     const points = restingPoints();
     const next = direction > 0 ? points.find((p) => p > y + 6) : points.findLast((p) => p < y - 6);
     if (next === undefined) return;
     // never skip text: a long way is taken in steps
     const most = innerHeight * 0.85;
-    glide(Math.abs(next - y) > innerHeight * 1.25 ? y + direction * most : next);
+    const step = Math.abs(next - y) > innerHeight * 1.25 ? y + direction * most : next;
+    glide(direction > 0 ? Math.min(next, Math.max(step, scrollY)) : Math.max(next, Math.min(step, scrollY)));
   }
 
   addEventListener(
@@ -85,10 +91,62 @@ export function magnet(root: HTMLElement) {
     },
     { signal },
   );
+
+  // The page follows the finger, and glides on when it lets go.
+  let finger: { x: number; y: number; from: number; moving: boolean; resume: boolean; late: [number, number] } | null = null;
+  const typing = () => document.activeElement?.matches('input, textarea, select');
+  addEventListener(
+    'touchstart',
+    (ev) => {
+      const touch = ev.touches[0];
+      if (ev.touches.length > 1 || typing()) return void (finger = null);
+      cancelAnimationFrame(raf);
+      finger = { x: touch.clientX, y: touch.clientY, from: scrollY, moving: false, resume: share < 1, late: [ev.timeStamp, touch.clientY] };
+      share = 1;
+    },
+    { signal, passive: true },
+  );
+  addEventListener(
+    'touchmove',
+    (ev) => {
+      if (!finger || ev.touches.length > 1) return;
+      const { clientX, clientY } = ev.touches[0];
+      const dy = finger.y - clientY;
+      if (!finger.moving) {
+        const dx = Math.abs(finger.x - clientX);
+        if (Math.max(dx, Math.abs(dy)) < 5) return;
+        // sideways belongs to the rows of cards
+        if (dx > Math.abs(dy)) return void (finger = null);
+        finger.moving = true;
+      }
+      if (ev.cancelable) ev.preventDefault();
+      if (ev.timeStamp - finger.late[0] > 60) finger.late = [ev.timeStamp, clientY];
+      scrollTo({ top: finger.from + dy, behavior: 'instant' });
+    },
+    { signal, passive: false },
+  );
+  const lift = (ev: TouchEvent) => {
+    const f = finger;
+    finger = null;
+    if (!f) return;
+    if (!f.moving) {
+      if (f.resume && !(ev.target as Element).closest('a, button, label')) glide(goal);
+      return;
+    }
+    const moved = f.y - ev.changedTouches[0].clientY;
+    const flick = f.late[1] - ev.changedTouches[0].clientY;
+    // pulled back before letting go: return to where it was
+    if (Math.abs(moved) < 12 || moved * flick < -400) glide(f.from);
+    else go(moved > 0 ? 1 : -1, f.from);
+  };
+  addEventListener('touchend', lift, { signal });
+  addEventListener('touchcancel', lift, { signal });
+
   // a click on a link takes over
   addEventListener(
     'pointerdown',
-    () => {
+    (ev) => {
+      if (ev.pointerType === 'touch') return;
       cancelAnimationFrame(raf);
       share = 1;
     },

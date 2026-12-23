@@ -24,7 +24,7 @@ export default function carousel(box: HTMLElement) {
   let over = -1;
   let keys = false;
   let skipClick = false;
-  let drag: { x: number; at: number; dx: number; on: boolean } | null = null;
+  let drag: { x: number; y: number; at: number; dx: number; on: boolean } | null = null;
 
   const measure = () => {
     const vw = innerWidth;
@@ -44,13 +44,15 @@ export default function carousel(box: HTMLElement) {
   on(track, 'dragstart', (ev) => ev.preventDefault());
   on(track, 'pointerdown', (ev) => {
     skipClick = false;
-    if (!ev.button) drag = { x: ev.clientX, at, dx: 0, on: false };
+    if (!ev.button) drag = { x: ev.clientX, y: ev.clientY, at, dx: 0, on: false };
   });
   on(track, 'pointermove', (ev) => {
     if (ev.pointerType === 'mouse') over = cardOf(ev);
     if (!drag) return;
     if (ev.pointerType === 'mouse' && !ev.buttons) return void (drag = null);
     drag.dx = ev.clientX - drag.x;
+    // an up or down swipe scrolls the page, not the cards
+    if (!drag.on && Math.abs(ev.clientY - drag.y) > Math.abs(drag.dx) + 4) return void (drag = null);
     if (!drag.on && Math.abs(drag.dx) > 7) {
       drag.on = skipClick = true;
       track.setPointerCapture(ev.pointerId);
