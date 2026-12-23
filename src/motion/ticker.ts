@@ -8,7 +8,7 @@ const tasks = new Map<Element, Task[]>();
 let raf = 0;
 let last = 0;
 let frames = 0;
-let average = 16;
+let slow = 0;
 
 /** Mouse position from -0.5 to 0.5, eased so that things follow it softly. */
 export const mouse = { x: 0, y: 0, toX: 0, toY: 0 };
@@ -22,9 +22,16 @@ function loop(time: number) {
   last = time;
   mouse.x += (mouse.toX - mouse.x) * 0.06;
   mouse.y += (mouse.toY - mouse.y) * 0.06;
-  // If a device struggles, drop the glass blur and some lights instead of lagging.
-  if (delta < 400) average = average * 0.97 + delta * 0.03;
-  if (++frames > 150 && average > 27 && !isLite()) document.documentElement.dataset.lite = '1';
+  // If a device struggles, drop the glass blur and some lights instead of lagging. That takes three
+  // seconds in which most frames are slow. Very long gaps only mean that the window was in the background.
+  if (delta < 200) {
+    frames++;
+    if (delta > 30) slow++;
+    if (frames === 120) {
+      if (slow > 80) document.documentElement.dataset.lite = '1';
+      frames = slow = 0;
+    }
+  }
   let busy = false;
   tasks.forEach((list) =>
     list.forEach((task) => {
