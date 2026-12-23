@@ -58,7 +58,9 @@ export function magnet(root: HTMLElement) {
   function go(direction: 1 | -1, y = scrollY) {
     if (document.fullscreenElement) return;
     const points = restingPoints();
-    const next = direction > 0 ? points.find((p) => p > y + 6) : points.findLast((p) => p < y - 6);
+    // a stop a few lines away would feel stuck, so it is passed over
+    const far = (p: number) => Math.abs(p - y) > (p === points[0] || p === points.at(-1) ? 6 : 64);
+    const next = direction > 0 ? points.find((p) => p > y && far(p)) : points.findLast((p) => p < y && far(p));
     if (next === undefined) return;
     // never skip text: a long way is taken in steps
     const most = innerHeight * 0.85;

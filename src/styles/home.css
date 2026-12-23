@@ -1238,7 +1238,9 @@
     display: block !important;
   }
   .hero-btns .btn {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: clamp(0.625rem, 3.6cqw, 1.25rem);
   }
   .hero-bottom {
     bottom: 1.375rem;
