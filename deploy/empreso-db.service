@@ -1,0 +1,10 @@
+[Unit]
+Description=MongoDB for the Empreso website
+After=network.target
+[Service]
+User=mongodb
+ExecStart=/usr/bin/mongod --dbpath /var/lib/empreso/db --port 27022 --bind_ip 127.0.0.1 --wiredTigerCacheSizeGB 0.25 --quiet
+Restart=always
+LimitNOFILE=64000
+[Install]
+WantedBy=multi-user.target

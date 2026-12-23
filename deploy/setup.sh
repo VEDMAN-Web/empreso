@@ -5,16 +5,24 @@ set -euo pipefail
 HOST=${1:?Give the address of the site, for example www.example.com}
 BASE=/opt/empreso; ENVF=/etc/empreso.env
 
-command -v nginx certbot git node >/dev/null || { echo "nginx, certbot, git and node are needed"; exit 1; }
+for need in nginx certbot git node mongod mongodump; do command -v $need >/dev/null || { echo "$need is missing"; exit 1; }; done
 id empreso >/dev/null 2>&1 || useradd --system --create-home --home $BASE/home --shell /usr/sbin/nologin empreso
 mkdir -p $BASE/releases
 [ -d $BASE/repo ] || git clone -q https://github.com/VEDMAN-Web/empreso.git $BASE/repo
 git -C $BASE/repo pull -q --ff-only
 
+# Its own small database, reachable only from this server, with a copy every night kept for 14 days
+mkdir -p /var/lib/empreso/db /var/lib/empreso/backups; chown -R mongodb: /var/lib/empreso/db; chmod 700 /var/lib/empreso/backups
+cp $BASE/repo/deploy/empreso-db.service /etc/systemd/system/
+systemctl daemon-reload; systemctl enable -q --now empreso-db
+cat > /etc/cron.d/empreso-backup <<'U'
+10 22 * * * root mongodump --quiet --port 27022 --db empreso --gzip --archive=/var/lib/empreso/backups/$(date +\%F).gz && find /var/lib/empreso/backups -name '*.gz' -mtime +14 -delete
+U
+
 # The password is made here and stays here. Change it with: empreso-password
 if [ ! -f $ENVF ]; then
   umask 077
-  { echo "NEXT_PUBLIC_SITE_URL=https://$HOST"; echo "NEXT_PUBLIC_ALLOW_INDEXING=no"; echo "MONGODB_URI=${MONGODB_URI:-mongodb://127.0.0.1:27017}"; echo "MONGODB_DB=empreso"
+  { echo "NEXT_PUBLIC_SITE_URL=https://$HOST"; echo "NEXT_PUBLIC_ALLOW_INDEXING=no"; echo "MONGODB_URI=mongodb://127.0.0.1:27022"; echo "MONGODB_DB=empreso"
     echo "LEADS_PASSWORD=$(openssl rand -hex 16)"; echo "PORT=3031"; } > $ENVF
   umask 022
 fi

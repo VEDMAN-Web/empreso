@@ -1,6 +1,7 @@
 [Unit]
 Description=Empreso website
-After=network.target
+After=network.target empreso-db.service
+Wants=empreso-db.service
 [Service]
 User=empreso
 WorkingDirectory=/opt/empreso/live
