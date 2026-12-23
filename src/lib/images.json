@@ -1,0 +1,167 @@
+{
+  "advisor-meeting": {
+    "width": 1280,
+    "height": 720,
+    "widths": [480, 800, 1280]
+  },
+  "airport-traveller": {
+    "width": 900,
+    "height": 600,
+    "widths": [480, 800, 900]
+  },
+  "airport-window": {
+    "width": 760,
+    "height": 507,
+    "widths": [480, 760]
+  },
+  "burj-al-arab": {
+    "width": 760,
+    "height": 507,
+    "widths": [480, 760]
+  },
+  "company-handshake": {
+    "width": 1200,
+    "height": 800,
+    "widths": [480, 800, 1200]
+  },
+  "company-plan": {
+    "width": 1200,
+    "height": 675,
+    "widths": [480, 800, 1200]
+  },
+  "company-signing": {
+    "width": 1200,
+    "height": 800,
+    "widths": [480, 800, 1200]
+  },
+  "company-team": {
+    "width": 1200,
+    "height": 675,
+    "widths": [480, 800, 1200]
+  },
+  "couple-with-son": {
+    "width": 900,
+    "height": 929,
+    "widths": [480, 800, 900]
+  },
+  "downtown-dubai": {
+    "width": 760,
+    "height": 507,
+    "widths": [480, 760]
+  },
+  "dubai-marina": {
+    "width": 760,
+    "height": 427,
+    "widths": [480, 760]
+  },
+  "dubai-night": {
+    "width": 1900,
+    "height": 1269,
+    "widths": [480, 800, 1200, 1600, 1600]
+  },
+  "employee-desk": {
+    "width": 900,
+    "height": 630,
+    "widths": [480, 800, 900]
+  },
+  "family-dubai-beach": {
+    "width": 1200,
+    "height": 705,
+    "widths": [480, 800, 1200]
+  },
+  "family-park": {
+    "width": 1200,
+    "height": 786,
+    "widths": [480, 800, 1200]
+  },
+  "father-baby": {
+    "width": 760,
+    "height": 654,
+    "widths": [480, 760]
+  },
+  "father-daughters": {
+    "width": 760,
+    "height": 522,
+    "widths": [480, 760]
+  },
+  "film-family": {
+    "width": 1280,
+    "height": 720,
+    "widths": [480, 800, 1280]
+  },
+  "film-first-look": {
+    "width": 1280,
+    "height": 720,
+    "widths": [480, 800, 1280]
+  },
+  "freelancer-home": {
+    "width": 900,
+    "height": 768,
+    "widths": [480, 800, 900]
+  },
+  "freelancer": {
+    "width": 900,
+    "height": 960,
+    "widths": [480, 800, 900]
+  },
+  "golden-dining-room": {
+    "width": 760,
+    "height": 513,
+    "widths": [480, 760]
+  },
+  "green-desk": {
+    "width": 507,
+    "height": 760,
+    "widths": [507]
+  },
+  "jbr-beach": {
+    "width": 507,
+    "height": 760,
+    "widths": [507]
+  },
+  "job-offer-signing": {
+    "width": 760,
+    "height": 508,
+    "widths": [480, 760]
+  },
+  "marina-dusk": {
+    "width": 1280,
+    "height": 720,
+    "widths": [480, 800, 1280]
+  },
+  "palm-jumeirah": {
+    "width": 760,
+    "height": 570,
+    "widths": [480, 760]
+  },
+  "parent-lifting-child": {
+    "width": 760,
+    "height": 507,
+    "widths": [480, 760]
+  },
+  "parents-children-forest": {
+    "width": 760,
+    "height": 573,
+    "widths": [480, 760]
+  },
+  "parents-lifting-toddler": {
+    "width": 760,
+    "height": 531,
+    "widths": [480, 760]
+  },
+  "professional": {
+    "width": 900,
+    "height": 1028,
+    "widths": [480, 800, 900]
+  },
+  "signing-papers": {
+    "width": 1280,
+    "height": 720,
+    "widths": [480, 800, 1280]
+  },
+  "umm-suqeim-coast": {
+    "width": 760,
+    "height": 507,
+    "widths": [480, 760]
+  }
+}

@@ -1,0 +1,7 @@
+[Unit]
+Description=Publish new versions of the Empreso website
+[Service]
+Type=oneshot
+ExecStart=/opt/empreso/repo/deploy/update.sh
+TimeoutStartSec=1200
+Nice=10

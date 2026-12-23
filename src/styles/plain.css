@@ -1,0 +1,49 @@
+/* Privacy and "page not found". */
+.plain {
+  max-width: 800px;
+  padding-top: 130px;
+  padding-bottom: 170px;
+}
+.site .plain h1 {
+  font-size: clamp(40px, 5cqw, 64px);
+  letter-spacing: -0.045em;
+}
+.site .plain h2 {
+  margin-top: 34px;
+  font-size: 24px;
+}
+.plain p {
+  margin-top: 10px;
+  font-size: 17px;
+  color: #454b6b;
+}
+.plain .btn {
+  margin-top: 34px;
+}
+.lost {
+  text-align: center;
+}
+.lost p {
+  max-width: 28em;
+  margin-inline: auto;
+}
+.lost-plane {
+  width: 92px;
+  margin: 0 auto 26px;
+  animation: lost 5s ease-in-out infinite;
+}
+.lost-plane svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 26px 16px rgba(40, 24, 80, 0.25));
+}
+@keyframes lost {
+  0%,
+  100% {
+    transform: rotate(38deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(50deg);
+  }
+}

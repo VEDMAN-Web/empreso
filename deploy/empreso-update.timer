@@ -1,0 +1,7 @@
+[Unit]
+Description=Look for a new version of the Empreso website
+[Timer]
+OnBootSec=120
+OnUnitInactiveSec=120
+[Install]
+WantedBy=timers.target
