@@ -6,8 +6,8 @@ HOST=${1:?Give the address of the site, for example www.example.com}
 BASE=/opt/empreso; ENVF=/etc/empreso.env
 
 for need in nginx certbot git node mongod mongodump; do command -v $need >/dev/null || { echo "$need is missing"; exit 1; }; done
-id empreso >/dev/null 2>&1 || useradd --system --create-home --home $BASE/home --shell /usr/sbin/nologin empreso
 mkdir -p $BASE/releases
+id empreso >/dev/null 2>&1 || useradd --system --create-home --home $BASE/home --shell /usr/sbin/nologin empreso
 [ -d $BASE/repo ] || git clone -q https://github.com/VEDMAN-Web/empreso.git $BASE/repo
 git -C $BASE/repo pull -q --ff-only
 
