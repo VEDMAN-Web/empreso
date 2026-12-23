@@ -4,8 +4,14 @@ import { css } from '@/lib/css';
 import { Skyline } from './Skyline';
 
 // where the flight likes to rest: one stop for each chapter
-const STOPS = [1 / 3, 2 / 3, 1];
+const STOPS = [1 / 4, 2 / 4, 3 / 4, 1];
 const MOODS = ['day', 'evening', 'night'];
+const FACTS = [
+  { number: 10, after: ' years', text: 'Longest Golden Visa' },
+  { number: 5, after: ' years', text: 'Green Visa, no employer needed' },
+  { number: 100, after: '%', text: 'Foreign ownership in free zones' },
+  { number: 0, after: '%', text: 'Income tax on your salary' },
+];
 
 export function Flight() {
   return (
@@ -215,6 +221,20 @@ export function Flight() {
             <div className="chapter-text">
               <h2>Bring your family with you</h2>
               <p>Husband or wife and children, on visas matched to yours.</p>
+            </div>
+          </div>
+          <div className="chapter chapter-facts">
+            <h2>UAE residence in numbers</h2>
+            <div className="facts">
+              {FACTS.map(({ number, after, text }) => (
+                <div key={text}>
+                  <b>
+                    <span data-fact={number}>{number}</span>
+                    {after}
+                  </b>
+                  <p>{text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

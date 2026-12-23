@@ -57,7 +57,7 @@ export default function film(section: HTMLElement) {
     el.setAttribute('aria-label', on ? yes : no);
   };
   const sound = (on: boolean) => lamp(mute, on, 'Turn sound off', 'Turn sound on');
-  const flag = (name: 'quiet' | 'dark' | 'go', on: boolean) => {
+  const flag = (name: 'quiet' | 'go', on: boolean) => {
     const value = on ? '1' : '0';
     if (section.dataset[name] !== value) section.dataset[name] = value;
   };
@@ -188,7 +188,6 @@ export default function film(section: HTMLElement) {
     }
     idle += ms;
     flag('quiet', started && going && idle > 2600);
-    flag('dark', started && going && !big);
     flag('go', started);
     x += (mx - x) * 0.08;
     y += (my - y) * 0.08;

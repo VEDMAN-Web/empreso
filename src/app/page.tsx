@@ -1,4 +1,3 @@
-import { Facts } from '@/components/home/Facts';
 import { Film } from '@/components/home/Film';
 import { Flight } from '@/components/home/Flight';
 import { Passport } from '@/components/home/Passport';
@@ -40,7 +39,6 @@ export default function Home() {
     <Shell home={MENU} questions={HOME_QUESTIONS}>
       <JsonLd data={[website, faqPage(HOME_QUESTIONS)]} />
       <Flight />
-      <Facts />
       <Film />
       <VisaRow />
       <Passport />

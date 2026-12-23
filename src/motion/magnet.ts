@@ -26,7 +26,7 @@ export function magnet(root: HTMLElement) {
       return top;
     };
     root.querySelectorAll('.stop').forEach(add);
-    root.querySelectorAll<HTMLElement>('main > section:not(.flight, .film), footer').forEach((el) => {
+    root.querySelectorAll<HTMLElement>('main > section:not(.flight), footer').forEach((el) => {
       const top = add(el);
       // a section taller than the screen also stops on its last lines
       if (!el.querySelector('.stop') && el.offsetHeight > vh + 16) points.push(top + el.offsetHeight - vh + 40);

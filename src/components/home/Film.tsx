@@ -9,7 +9,6 @@ export function Film() {
         <i></i>
         <i></i>
       </div>
-      <div className="film-dots" aria-hidden></div>
       <div className="wrap">
         <div className="film-head">
           <Words as="h2">See your move before you make it</Words>

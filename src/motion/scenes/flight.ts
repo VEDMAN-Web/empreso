@@ -1,9 +1,10 @@
 // The homepage opening: the word DUBAI between the sky and the city, a gold plane that brings
-// day, evening and night, then three stops as you scroll. Only what changes is drawn, so it stays smooth.
+// day, evening and night, then four stops as you scroll. Only what changes is drawn, so it stays smooth.
 import { setTone } from '../header-tone';
 import { calm, clamp, mouse, onFrame, part, parts, rem, smooth } from '../ticker';
 
-const CHAPTERS = [1 / 3, 2 / 3, 1];
+// one stop is a third of p
+const CHAPTERS = [1 / 3, 2 / 3, 1, 4 / 3];
 const FIRST_PASS = 1.7;
 const LAP = 7.6;
 const MOODS = ['day', 'evening', 'night'];
@@ -24,6 +25,8 @@ export default function flight(hero: HTMLElement) {
     object: el.firstElementChild as HTMLElement,
     text: el.lastElementChild as HTMLElement,
   }));
+
+  const facts = parts(hero, '[data-fact]').map((el) => ({ el, number: Number(el.dataset.fact) }));
 
   // writes a style only when it changes, and takes invisible things out of the picture
   const seen = new WeakMap<HTMLElement, string>();
@@ -69,7 +72,7 @@ export default function flight(hero: HTMLElement) {
     const box = hero.getBoundingClientRect();
     const raw = clamp(-box.top / Math.max(1, box.height - vh));
     progress = still ? 0 : Math.abs(raw - progress) < 0.0004 ? raw : progress + (raw - progress) * 0.2;
-    const p = progress;
+    const p = (progress * CHAPTERS.length) / 3;
     const age = (time - start) / 1000;
     const arrive = still ? 1 : 1 - Math.pow(1 - clamp((age - 0.15) / 2.2), 4);
     const night = smooth(p, 0.05, 0.22);
@@ -132,6 +135,15 @@ export default function flight(hero: HTMLElement) {
       const gone = smooth(q, 0.12, 1);
       fade(el, near ? Math.min(1, come * 1.2) * (1 - gone) : 0);
       if (!near) return;
+      if (k === 3) {
+        facts.forEach(({ el: fact, number }) => {
+          const value = String(Math.round(number * smooth(q, -0.9, -0.1)));
+          if (fact.textContent !== value) fact.textContent = value;
+        });
+        move(object, `translate3d(0,${((1 - come) * 60 - gone * 50).toFixed(1)}px,0)`);
+        move(text, `translate3d(0,${((1 - come) * 130 - gone * 50).toFixed(1)}px,0)`);
+        return;
+      }
       const side = (k === 1 ? -1 : 1) * (vw < 820 ? 0.42 : 1);
       move(
         object,

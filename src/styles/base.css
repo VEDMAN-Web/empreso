@@ -163,7 +163,7 @@ a:hover {
     box-shadow 0.4s;
 }
 .header[data-on='1'] > div {
-  background: rgba(255, 255, 255, 0.96);
+  background: #fff;
   box-shadow: 0 1px 0 var(--ln);
 }
 .nav-link {
