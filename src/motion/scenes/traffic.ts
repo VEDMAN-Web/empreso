@@ -1,5 +1,5 @@
 // Cars moving along the roads of the night photo behind the form.
-import { calm, freshCanvas, isLite, isPhone, lightDot, onFrame, part } from '../ticker';
+import { calm, freshCanvas, isPhone, lightDot, onFrame, part } from '../ticker';
 import { ROADS } from './roads';
 
 const PHOTO = { width: 1900, height: 1269 };
@@ -26,7 +26,7 @@ export default function traffic(section: HTMLElement) {
   const canvas = part<HTMLCanvasElement>(section, 'canvas');
   const roads = ROADS.map(smoothRoad);
   const headlight = lightDot('255,214,130');
-  const cars = Array.from({ length: isPhone() ? 42 : 84 }, (_, i) => ({
+  const cars = Array.from({ length: isPhone() ? 26 : 48 }, (_, i) => ({
     road: roads[i % 10],
     offset: (i * 0.618) % 1,
     speed: (0.055 + (i % 7) * 0.012) * (i % 3 ? 1 : -1),
@@ -36,9 +36,10 @@ export default function traffic(section: HTMLElement) {
   }));
   let count = 0;
   return onFrame(canvas, (time) => {
-    if (count++ % 2 && isLite()) return;
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    // moving lights are soft anyway: half the size and every second frame look the same
+    if (count++ % 2) return;
+    const w = canvas.clientWidth * 0.6;
+    const h = canvas.clientHeight * 0.6;
     const g = freshCanvas(canvas, w, h);
     const k = Math.max(w / PHOTO.width, h / PHOTO.height);
     const ox = (w - PHOTO.width * k) * 0.5;

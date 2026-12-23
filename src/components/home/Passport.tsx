@@ -5,7 +5,7 @@ import { Words } from '@/components/ui/Words';
 import { css } from '@/lib/css';
 
 // one stop for each page of the passport
-const STOPS = [0.23, 0.47, 0.7, 0.95];
+const STOPS = [0, 1 / 3, 2 / 3, 1];
 
 export function Passport() {
   return (

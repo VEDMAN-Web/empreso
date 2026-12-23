@@ -9,7 +9,7 @@ export function Facts() {
   return (
     <section className="facts-band">
       <div className="wrap">
-        <h2>UAE residence in numbers</h2>
+        <h2 className="sr-only">UAE residence in numbers</h2>
         <div className="facts">
           {FACTS.map(({ number, after, text }) => (
             <div key={text}>

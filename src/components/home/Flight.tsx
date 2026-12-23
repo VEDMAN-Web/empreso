@@ -3,31 +3,19 @@ import { Scene } from '@/components/ui/Scene';
 import { css } from '@/lib/css';
 import { Skyline } from './Skyline';
 
-// where the flight likes to rest: one stop for each chapter, and the numbers at the end
-const STOPS = [0.27, 0.47, 0.67, 1];
+// where the flight likes to rest: one stop for each chapter
+const STOPS = [1 / 3, 2 / 3, 1];
+const MOODS = ['day', 'evening', 'night'];
 
 export function Flight() {
   return (
-    <Scene name="flight" className="flight" id="top" data-nt="1">
+    <Scene name="flight" className="flight" id="top" data-nt="0">
       <div className="flight-stage">
-        <div className="abs fill" style={{ background: 'linear-gradient(180deg, #DAD8FB, #F6DDEF 30%, #FBB9B4 47%)' }}></div>
-        <div className="skyline sky" data-layer="0">
-          <Skyline name="sky" first />
-        </div>
-        <div
-          className="abs fill"
-          data-day="1"
-          style={{
-            background:
-              'radial-gradient(34% 40% at 86% 6%, rgba(255,252,232,.95), rgba(255,250,226,.35) 38%, rgba(255,250,226,0) 72%), radial-gradient(30% 5% at 18% 25%, rgba(255,255,255,.5), rgba(255,255,255,0)), radial-gradient(26% 4% at 64% 33%, rgba(255,255,255,.45), rgba(255,255,255,0)), linear-gradient(180deg, #559FE4 0%, #8AC3F2 30%, #CDE7F9 52%, #E8F4FB 70%)',
-            opacity: 0,
-          }}
-        ></div>
-        <div
-          className="abs fill"
-          data-night="1"
-          style={{ background: 'linear-gradient(180deg, #070D2B 0%, #171742 26%, #4A2A5E 46%, #1A1636 60%)', opacity: 0 }}
-        ></div>
+        {MOODS.map((mood) => (
+          <div key={mood} className="city-layer" data-sky={mood} data-depth="0.35">
+            <Skyline name={`sky-${mood}`} first={mood !== 'evening'} />
+          </div>
+        ))}
         <div className="dubai-word" aria-hidden>
           <span className="letter">D</span>
           <span className="letter">U</span>
@@ -35,33 +23,18 @@ export function Flight() {
           <span className="letter">A</span>
           <span className="letter">I</span>
         </div>
-        <canvas className="abs fill" aria-hidden></canvas>
         <div className="hero-plane" aria-hidden>
+          <i />
           <Plane />
         </div>
-        <div className="skyline" data-layer="1">
-          <Skyline name="far" />
-          <Skyline name="far-day" className="day" first />
-          <Skyline name="far-night" className="night" first />
+        {MOODS.map((mood) => (
+          <div key={mood} className="city-layer" data-city={mood} data-depth="1">
+            <Skyline name={`city-${mood}`} first={mood !== 'evening'} />
+          </div>
+        ))}
+        <div className="city-layer deep-night" data-depth="0.7">
+          <Skyline name="chapters" />
         </div>
-        <div className="mist" aria-hidden></div>
-        <div className="skyline" data-layer="2">
-          <Skyline name="mid" />
-          <Skyline name="mid-day" className="day" first />
-          <Skyline name="mid-night" className="night" first />
-        </div>
-        <div className="skyline" data-layer="3">
-          <Skyline name="near" />
-          <Skyline name="near-day" className="day" first />
-          <Skyline name="near-night" className="night" first />
-        </div>
-        <canvas className="abs fill" aria-hidden></canvas>
-        <div
-          className="abs fill"
-          data-dim="1"
-          aria-hidden
-          style={{ background: 'radial-gradient(90% 80% at 50% 50%, rgba(6,10,34,.62), rgba(6,10,34,.18) 75%)', opacity: 0 }}
-        ></div>
         <div className="hero-ui">
           <h1 className="hero-title">
             <span className="hero-half">
@@ -90,7 +63,7 @@ export function Flight() {
                     <ArrowRight size={14} color="#3A2503" />
                   </span>
                 </a>
-                <a className="btn btn-white" data-magnet="1" href="#first-chapter" data-fly-in="1">
+                <a className="btn btn-white" data-magnet="1" href="#first-chapter">
                   Fly in
                   <svg
                     width="1rem"
@@ -245,17 +218,8 @@ export function Flight() {
             </div>
           </div>
         </div>
-        <div
-          className="abs fill"
-          data-bloom="1"
-          aria-hidden
-          style={{
-            background: 'radial-gradient(70% 70% at 53% 48%, #FFFDF6, #FFE9C8 45%, #FDE6E2 100%)',
-            opacity: 0,
-            pointerEvents: 'none',
-          }}
-        ></div>
       </div>
+      <i className="flight-top" />
       {STOPS.map((at, k) => (
         <i key={at} className="stop" id={k ? undefined : 'first-chapter'} style={css({ '--at': at })} />
       ))}

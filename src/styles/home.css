@@ -26,7 +26,7 @@
 }
 .facts b {
   font:
-    800 clamp(2.5rem, 4.6cqw, 4.5rem)/1 var(--font-display),
+    800 clamp(2rem, 2.9cqw, 2.75rem)/1 var(--font-display),
     sans-serif;
   letter-spacing: -0.03em;
 }
@@ -344,7 +344,7 @@
   --in: calc(min(100cqw, 82.5rem) - 2 * clamp(1.125rem, 2.6cqw, 2.5rem));
   --fs: calc(var(--in) * 0.3195);
   position: relative;
-  height: calc(var(--hh) * 3.4);
+  height: calc(var(--hh) * 2.8);
   background: #fde6e2;
 }
 .flight-stage {
@@ -361,29 +361,22 @@
   height: 100%;
   pointer-events: none;
 }
-.skyline {
+.city-layer {
   position: absolute;
-  top: 0px;
-  width: var(--W);
+  top: 0;
   left: calc((100cqw - var(--W)) * 0.53);
+  width: var(--W);
   aspect-ratio: 2000/1146;
-  transform-origin: 53% 50%;
-  will-change: transform;
+  transform-origin: 53% 40%;
   pointer-events: none;
 }
-.skyline.sky {
-  top: 0;
-}
-.skyline img {
-  position: absolute;
-  inset: 0;
+.city-layer img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
 }
-.skyline .night {
-  opacity: 0;
-  will-change: opacity;
+.city-layer:not([data-sky='day'], [data-city='day']) {
+  visibility: hidden;
 }
 .dubai-word {
   position: absolute;
@@ -402,47 +395,34 @@
 }
 .letter {
   display: block;
-  will-change: transform, opacity;
   padding: 0 0.02em;
-  background:
-    linear-gradient(105deg, rgba(255, 240, 196, 0) 44%, rgba(255, 226, 150, 0.95) 50%, rgba(255, 240, 196, 0) 56%) var(--sx, 130%) 0/260%
-      100% no-repeat,
-    linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.86) 70%, rgba(255, 244, 238, 0.55));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fff;
 }
 .hero-plane {
   position: absolute;
   left: 0;
   top: 0;
-  width: 5.25rem;
-  height: 5.25rem;
-  margin: -2.625rem 0 0 -2.625rem;
-  opacity: 0;
+  width: 7rem;
+  height: 7rem;
+  margin: -3.5rem 0 0 -3.5rem;
+  visibility: hidden;
   will-change: transform;
-  filter: drop-shadow(0 0.5rem 0.625rem rgba(60, 20, 40, 0.35));
 }
 .hero-plane svg {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  overflow: visible;
+  transform: rotate(90deg);
 }
-.mist {
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000 60%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 35%, #000 60%, transparent);
+.hero-plane i {
   position: absolute;
-  left: -30%;
-  right: -30%;
-  top: calc(var(--W) * 0.25);
-  height: calc(var(--W) * 0.13);
-  pointer-events: none;
-  background:
-    radial-gradient(30% 60% at 22% 60%, rgba(255, 214, 222, 0.55), transparent),
-    radial-gradient(34% 55% at 58% 55%, rgba(255, 206, 190, 0.5), transparent),
-    radial-gradient(26% 60% at 84% 60%, rgba(238, 206, 246, 0.5), transparent);
-  animation: drift 26s ease-in-out infinite alternate;
+  right: 60%;
+  top: calc(50% - 0.1875rem);
+  width: 44vw;
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, rgba(255, 214, 120, 0), rgba(255, 214, 120, 0.9) 75%, #fff3cf);
 }
 .hero-ui {
   position: absolute;
@@ -567,11 +547,6 @@
 }
 .bob {
   animation: bob 1.5s ease-in-out infinite;
-}
-.skyline .day {
-  opacity: 0;
-  will-change: opacity;
-  filter: grayscale(0.68) brightness(1.14) contrast(1.06);
 }
 .hero-title {
   transition: color 0.7s;
@@ -758,11 +733,10 @@
 }
 .passport {
   position: relative;
-  --tall: 3.3;
-  height: calc(var(--hh) * var(--tall));
+  height: calc(var(--ih) + var(--pt) + var(--hh) * 1.5);
   --hh: calc(min(100svh, 93.75rem));
-  --ih: min(var(--hh), 32.5rem);
-  --pt: max(1.875rem, calc((var(--hh) - var(--ih)) / 2 + 0.625rem));
+  --pt: 4.25rem;
+  --ih: calc(var(--hh) - var(--pt));
 }
 .passport-pin {
   position: sticky;
@@ -822,7 +796,7 @@
   place-items: center;
 }
 .passport-book {
-  --pw: 18.75rem;
+  --pw: min(23.5rem, calc((var(--hh) - 11rem) / 1.38));
   --ph: calc(var(--pw) * 1.38);
   position: relative;
   width: calc(var(--pw) * 2);
@@ -1104,24 +1078,9 @@
   right: 0.75rem;
   bottom: 0.5rem;
 }
-[data-lite='1'] .mist {
-  animation: none;
-}
-/* The numbers lie over the last screen of the flight, in the middle of the glow. */
 .facts-band {
-  --hh: min(100svh, 93.75rem);
-  position: relative;
-  z-index: 2;
-  display: grid;
-  align-items: center;
-  height: var(--hh);
-  margin-top: calc(var(--hh) * -1);
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 72%, #fff);
-}
-.facts-band h2 {
-  margin-bottom: 2.75rem;
-  text-align: center;
+  padding: 5.25rem 0 0;
+  background: linear-gradient(180deg, #fff3e6, #fff);
 }
 [id='visas'] {
   position: relative;
@@ -1158,12 +1117,19 @@
 }
 .places-track {
   display: flex;
-  gap: 1.125rem;
   width: max-content;
-  will-change: transform;
+  animation: roll 48s linear infinite;
+}
+.places-track:hover {
+  animation-play-state: paused;
+}
+@keyframes roll {
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
 }
 .places-track figure {
-  margin: 0;
+  margin: 0 1.125rem 0 0;
   flex: 0 0 17.875rem;
 }
 .places-track .place-photo {
@@ -1381,7 +1347,7 @@
   position: relative;
   z-index: 3;
   background: #fff;
-  padding: 5.125rem 0 1.375rem;
+  padding: 1.75rem 0 1.5rem;
   --c1: #8fe0dc;
   --c2: #ffe0b0;
 }
@@ -1443,7 +1409,7 @@
 .film-player {
   position: relative;
   margin: 0 auto;
-  width: min(100%, 77.5rem, calc((min(100svh, 93.75rem) - 13.75rem) * 16 / 9));
+  width: min(100%, 77.5rem, calc((min(100svh, 93.75rem) - 21.5rem) * 16 / 9));
   aspect-ratio: 16/9;
   will-change: transform;
   -webkit-user-select: none;
@@ -1862,10 +1828,10 @@
   scroll-margin: 0 !important;
 }
 .flight .stop {
-  top: calc(var(--hh) * 2.4 * var(--at));
+  top: calc(var(--hh) * 1.8 * var(--at));
 }
 .passport .stop {
-  top: calc((var(--hh) * var(--tall) - var(--ih)) * var(--at) - var(--pt));
+  top: calc(var(--hh) * 1.5 * var(--at));
 }
 /* These lines sit beside flying objects, so they stay simple. */
 .site .chapter p {
@@ -1879,7 +1845,7 @@
 .passport {
   scroll-margin: 0 !important;
 }
-/* What you see before the script starts: night, and the letters still below the skyline. */
+/* What you see before the script starts: day, and the letters still below the skyline. */
 @media (prefers-reduced-motion: no-preference) {
   .flight:not([data-live]) .letter {
     transform: translateY(118%);
@@ -1888,9 +1854,6 @@
   .flight:not([data-live]) .hero-ui {
     opacity: 0;
     animation: ui-safety 0.8s 5s forwards;
-  }
-  .flight:not([data-live]) :is(.night, [data-night]) {
-    opacity: 1 !important;
   }
 }
 @keyframes letter-safety {
@@ -1904,14 +1867,13 @@
   }
 }
 [id='visas'] {
-  padding: 3.75rem 0 2.75rem;
+  padding: 1.75rem 0;
 }
 [id='company'] {
-  padding: 3rem 0 2.75rem;
+  padding: 1.75rem 0;
 }
 main [id='where-to-live'] {
-  padding: 2.75rem 0 3rem;
-  scroll-margin-top: 5.25rem;
+  padding: 1.75rem 0;
 }
 [id='where-to-live'] > .wrap {
   margin-bottom: 1.25rem;
@@ -2003,7 +1965,7 @@ main [id='where-to-live'] {
   color: #454b6b;
 }
 .promises-section {
-  padding: 3.5rem 0;
+  padding: 2.25rem 0;
   background:
     radial-gradient(60% 90% at 100% 0%, #dff1f4, rgba(223, 241, 244, 0) 70%),
     radial-gradient(60% 90% at 0% 100%, #ffe9d2, rgba(255, 233, 210, 0) 70%), #fffaf7;
@@ -2045,17 +2007,7 @@ main [id='where-to-live'] {
   font-size: 0.9375rem;
   color: #5a6080;
 }
-@container r (max-width:820px) {
-  .passport {
-    --tall: 3;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .facts-band {
-    height: auto;
-    margin-top: 0;
-    padding: 4rem 0 1rem;
-  }
   .flight {
     height: var(--hh) !important;
   }
@@ -2085,8 +2037,7 @@ main [id='where-to-live'] {
   text-align: inherit;
 }
 .site .facts p {
-  margin-top: 0.625rem;
-  font-size: 1.125rem;
+  margin-top: 0.25rem;
   text-align: center;
 }
 .site main p.zone-best {
@@ -2153,14 +2104,6 @@ main [id='where-to-live'] {
 @keyframes flow {
   to {
     stroke-dashoffset: -24;
-  }
-}
-@keyframes drift {
-  from {
-    transform: translateX(-7%);
-  }
-  to {
-    transform: translateX(9%);
   }
 }
 @keyframes bob {

@@ -22,7 +22,7 @@ export function OtherServices({ current }: { current: ServiceHref }) {
         <div className="other-grid" data-reveal="1" data-stagger="1">
           {SERVICES.filter(({ href }) => href !== current).map(({ href, name }) => (
             <Link key={href} href={href}>
-              <Img name={CARDS[href].photo} alt={CARDS[href].alt} sizes="(max-width: 820px) 50vw, 310px" />
+              <Img name={CARDS[href].photo} alt={CARDS[href].alt} sizes="(max-width: 820px) 80vw, 500px" />
               <span className="other-caption frost">
                 <b>
                   {name}

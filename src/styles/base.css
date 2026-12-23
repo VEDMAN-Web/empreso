@@ -13,10 +13,28 @@ html {
     scroll-behavior: smooth;
   }
 }
+/* Touch screens use the browser's own magnetic scroll: it is the smoothest there. Laptops use motion/magnet.ts. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  main > section:not(.flight, .passport, .film),
+  .footer {
+    scroll-snap-align: start;
+  }
+  .footer {
+    scroll-snap-align: start end;
+  }
+  .stop,
+  .flight-top {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
 main > section,
 main [id],
 .footer {
-  scroll-margin-top: 2.125rem;
+  scroll-margin-top: 3.25rem;
 }
 body {
   margin: 0;
@@ -90,9 +108,7 @@ a:hover {
   padding: 0 clamp(1.125rem, 2.6cqw, 2.5rem);
 }
 .glass {
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.58));
-  -webkit-backdrop-filter: blur(1.375rem) saturate(1.7);
-  backdrop-filter: blur(1.375rem) saturate(1.7);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86));
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
     0 1.5rem 3.125rem -1.375rem rgba(44, 26, 84, 0.42),
@@ -165,9 +181,7 @@ a:hover {
     box-shadow 0.4s;
 }
 .header[data-on='1'] > div {
-  background: rgba(255, 255, 255, 0.84);
-  -webkit-backdrop-filter: blur(1.25rem) saturate(1.6);
-  backdrop-filter: blur(1.25rem) saturate(1.6);
+  background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 1px 0 var(--ln);
 }
 .nav-link {
@@ -322,24 +336,8 @@ a:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-[data-lite='1'] .glass,
-[data-lite='1'] .header > div {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-[data-lite='1'] .glass {
-  background: rgba(255, 255, 255, 0.96) !important;
-}
-[data-lite='1'] .header[data-on='1'] > div:first-child {
-  background: rgba(255, 255, 255, 0.97);
-}
-[data-lite='1'] .header[data-on='2'] > div:first-child {
-  background: rgba(8, 12, 38, 0.9);
-}
 .header[data-on='2'] > div:first-child {
-  background: rgba(8, 12, 38, 0.5);
-  -webkit-backdrop-filter: blur(1.125rem);
-  backdrop-filter: blur(1.125rem);
+  background: rgba(8, 12, 38, 0.78);
 }
 .header:is([data-on='2'], [data-on='3']) .nav-link,
 .header:is([data-on='2'], [data-on='3']) a > span {
@@ -495,7 +493,7 @@ a:hover {
 .footer {
   position: relative;
   color: #fff;
-  padding: 4rem 0 1.875rem;
+  padding: 2rem 0 1.5rem;
   background: radial-gradient(60% 40% at 50% 70%, rgba(84, 50, 112, 0.5), rgba(84, 50, 112, 0) 70%), #0b1330;
 }
 .footer::before {
@@ -504,7 +502,7 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 6.875rem;
+  height: 5rem;
   background: linear-gradient(180deg, rgba(11, 19, 48, 0), #0b1330);
   pointer-events: none;
 }
@@ -743,7 +741,7 @@ a:hover {
   align-items: stretch;
 }
 .home-faq {
-  padding: 3rem 0 3.5rem;
+  padding: 1.75rem 0 2.25rem;
 }
 .faq-lines {
   border-bottom: 1px solid rgba(18, 24, 58, 0.14);
@@ -804,8 +802,8 @@ a:hover {
 }
 .start-cols {
   position: relative;
-  padding-top: 4rem;
-  padding-bottom: 7.25rem;
+  padding-top: 2.5rem;
+  padding-bottom: 5.5rem;
 }
 .site .start h2 {
   font-size: clamp(2.25rem, 4.3cqw, 3.75rem);
@@ -876,29 +874,10 @@ a:hover {
 [data-rest] *::after {
   animation-play-state: paused !important;
 }
-/* Phones get almost solid white instead of live blur: it looks the same and scrolls much smoother. */
 @container r (max-width:820px) {
-  .glass,
-  .frost {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .glass {
-    background: linear-gradient(140deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88));
-  }
-  .header:is([data-on='1'], [data-on='2']) > div:first-child {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .header[data-on='1'] > div:first-child {
-    background: rgba(255, 255, 255, 0.97);
-  }
-  .header[data-on='2'] > div:first-child {
-    background: rgba(8, 12, 38, 0.86);
-  }
   .start-cols {
-    padding-top: 3.5rem;
-    padding-bottom: 7.5rem;
+    padding-top: 2.25rem;
+    padding-bottom: 5rem;
   }
   .lead-fields {
     row-gap: 0;

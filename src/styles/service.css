@@ -12,7 +12,7 @@
   text-align-last: center;
 }
 .section {
-  padding: clamp(2rem, 2.9cqw, 2.75rem) 0;
+  padding: 1.75rem 0;
   position: relative;
 }
 .crumbs {
@@ -50,7 +50,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 5.75rem 0 clamp(2.5rem, 4.6cqw, 4rem);
+  padding: 4.75rem 0 clamp(1.75rem, 2.6cqw, 2.25rem);
 }
 .hero > .wrap {
   position: relative;
@@ -554,21 +554,17 @@
   left: -12%;
   top: -46%;
   background: radial-gradient(closest-side, var(--g1), transparent);
-  animation: ob1 17s ease-in-out infinite alternate;
 }
 .tint-panel::after {
   right: -14%;
   bottom: -52%;
   background: radial-gradient(closest-side, var(--g2), transparent);
-  animation: ob2 21s ease-in-out infinite alternate;
 }
 .frost {
   position: relative;
   isolation: isolate;
   border: 1px solid rgba(255, 255, 255, 0.95);
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5));
-  -webkit-backdrop-filter: blur(1.125rem) saturate(1.7);
-  backdrop-filter: blur(1.125rem) saturate(1.7);
   box-shadow:
     0 1.625rem 2.5rem -1.875rem rgba(44, 26, 84, 0.6),
     inset 0 1px 0 #fff;
@@ -603,16 +599,6 @@
   .frost:hover::after {
     opacity: 1;
   }
-}
-[data-lite='1'] .frost {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: rgba(255, 255, 255, 0.93);
-}
-[data-lite='1'] .tint-panel::before,
-[data-lite='1'] .tint-panel::after,
-[data-lite='1'] .orb {
-  animation: none;
 }
 [data-pill] {
   position: relative;
@@ -700,7 +686,6 @@
   top: -20cqw;
   background: radial-gradient(closest-side, var(--g1), transparent);
   opacity: 0.75;
-  animation: ob3 19s ease-in-out infinite alternate;
 }
 .orb.orb-c {
   width: 40cqw;
@@ -709,7 +694,6 @@
   bottom: -22cqw;
   background: radial-gradient(closest-side, var(--g2), transparent);
   opacity: 0.7;
-  animation: ob4 23s ease-in-out infinite alternate;
 }
 .site .hero-lines {
   position: absolute;
@@ -720,7 +704,6 @@
   height: auto;
   color: var(--t3);
   opacity: 0.08;
-  animation: zsp 160s linear infinite;
   pointer-events: none;
 }
 .site main .btn.btn-navy {
@@ -806,14 +789,12 @@
   right: -6cqw;
   background: radial-gradient(closest-side, var(--g1), transparent);
   opacity: 0.7;
-  animation: ob5 16s ease-in-out infinite alternate;
 }
 .faq-section::after {
   width: 46cqw;
   right: 26cqw;
   background: radial-gradient(closest-side, var(--g2), transparent);
   opacity: 0.6;
-  animation: ob6 19s ease-in-out infinite alternate;
 }
 .faq-list {
   display: grid;
@@ -852,8 +833,6 @@
 }
 .site .faq-photo .btn {
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.62)) !important;
-  -webkit-backdrop-filter: blur(0.875rem) saturate(1.6);
-  backdrop-filter: blur(0.875rem) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, 0.9);
 }
 .site .other-caption {
@@ -1035,35 +1014,10 @@
     transform: translateY(1.125rem);
   }
 }
-@keyframes ob1 {
-  to {
-    transform: translate(62%, 34%) scale(1.15);
-  }
-}
-@keyframes ob2 {
-  to {
-    transform: translate(-66%, -30%) scale(1.2);
-  }
-}
 @keyframes zup {
   from {
     opacity: 0;
     transform: translateY(2.125rem);
-  }
-}
-@keyframes ob3 {
-  to {
-    transform: translate(-38cqw, 14cqw) scale(1.1);
-  }
-}
-@keyframes ob4 {
-  to {
-    transform: translate(34cqw, -9cqw) scale(1.15);
-  }
-}
-@keyframes zsp {
-  to {
-    transform: rotate(360deg);
   }
 }
 @keyframes png {
@@ -1074,16 +1028,6 @@
   to {
     transform: scale(3.1);
     opacity: 0;
-  }
-}
-@keyframes ob5 {
-  to {
-    transform: translateX(-24cqw);
-  }
-}
-@keyframes ob6 {
-  to {
-    transform: translateX(22cqw);
   }
 }
 @keyframes coc {
@@ -1149,7 +1093,7 @@
 }
 
 .section {
-  scroll-margin-top: 3.5rem !important;
+  scroll-margin-top: 3.25rem !important;
 }
 .faq-section {
   background: linear-gradient(180deg, #fff, #f8f7fc);
@@ -1207,15 +1151,16 @@
   }
 }
 
-/* Phones: no live blur, so panels on photos are almost solid. The three cost cards become a row to swipe. */
+/* Panels that lie on a photo are almost solid, so the text stays easy to read. */
+.site .faq-photo .btn {
+  background: #fff !important;
+}
+.site .other-caption,
+.site .hero-art .glass {
+  background: rgba(255, 255, 255, 0.94);
+}
+/* Phones: the three cost cards become a row to swipe. */
 @container r (max-width:820px) {
-  .site .faq-photo .btn {
-    background: #fff !important;
-  }
-  .site .other-caption,
-  .site .hero-art .glass {
-    background: rgba(255, 255, 255, 0.94);
-  }
   .cost-grid {
     display: flex;
     overflow-x: auto;

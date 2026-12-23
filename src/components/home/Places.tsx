@@ -1,5 +1,4 @@
 import { Img, type Photo } from '@/components/ui/Img';
-import { Scene } from '@/components/ui/Scene';
 import { Words } from '@/components/ui/Words';
 
 const PLACES: { name: string; text: string; photo: Photo; at: string; alt: string }[] = [
@@ -54,7 +53,7 @@ export function Places() {
       <div className="wrap">
         <Words>Where will home be?</Words>
       </div>
-      <Scene name="places" as="div" className="places">
+      <div className="places">
         <div className="places-track">
           {[0, 1, 2].flatMap((copy) =>
             PLACES.map(({ name, text, photo, at, alt }) => (
@@ -70,7 +69,7 @@ export function Places() {
             )),
           )}
         </div>
-      </Scene>
+      </div>
     </section>
   );
 }

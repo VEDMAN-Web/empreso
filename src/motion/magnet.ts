@@ -1,100 +1,101 @@
-import { calm, isPhone } from './ticker';
+import { calm } from './ticker';
 
-/** How long the scroll must be still before the page moves on by itself. */
-const PAUSE = 130;
-const KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '];
+const NEXT = ['ArrowDown', 'PageDown', ' '];
+const BACK = ['ArrowUp', 'PageUp'];
 
 /**
- * Magnetic scrolling: once you pass half way to the next section, the page glides there.
- * It follows your direction and never pulls you back. Any new touch of the wheel stops it.
- * On phones it works inside the flight and the passport only, so that reading is not disturbed.
+ * Magnetic scrolling for mouse, trackpad and keyboard: one small scroll carries the page
+ * to the next section, or to the next stop inside the flight and the passport.
+ * Touch screens get the same from CSS scroll snapping, see base.css.
  */
 export function magnet(root: HTMLElement) {
-  if (calm()) return () => {};
+  if (calm() || matchMedia('(pointer: coarse)').matches) return () => {};
   const events = new AbortController();
-  const on = <K extends keyof WindowEventMap>(name: K, run: (ev: WindowEventMap[K]) => void) =>
-    addEventListener(name, run, { passive: true, signal: events.signal });
-  let timer = 0;
+  const { signal } = events;
   let raf = 0;
-  let from = scrollY;
-  let byHand = false;
-  let touching = false;
+  let share = 1;
+  let lastWheel = 0;
+  let lastSize = 0;
 
   function restingPoints() {
     const vh = innerHeight;
-    const points: number[] = [];
-    const add = (el: Element, height = 0) => {
+    const points = [0, document.documentElement.scrollHeight - vh];
+    const add = (el: Element) => {
       const top = el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop);
       points.push(top);
-      // a section taller than the screen also rests on its last lines
-      if (height > vh * 1.15) points.push(top + height - vh);
+      return top;
     };
-    root.querySelectorAll('.stop').forEach((el) => add(el));
-    if (!isPhone())
-      root
-        .querySelectorAll<HTMLElement>('main > section:not(.facts-band), footer')
-        .forEach((el) => add(el, el.querySelector('.stop') ? 0 : el.offsetHeight));
-    points.push(0);
-    const end = document.documentElement.scrollHeight - vh;
-    return points.map((y) => Math.max(0, Math.min(end, Math.round(y)))).sort((a, b) => a - b);
+    root.querySelectorAll('.stop').forEach(add);
+    root.querySelectorAll<HTMLElement>('main > section:not(.flight, .film), footer').forEach((el) => {
+      const top = add(el);
+      // a section taller than the screen also stops on its last lines
+      if (!el.querySelector('.stop') && el.offsetHeight > vh * 1.1) points.push(top + el.offsetHeight - vh + 40);
+    });
+    return points.map((y) => Math.max(0, Math.min(points[1], Math.round(y)))).sort((a, b) => a - b);
   }
 
   function glide(to: number) {
+    cancelAnimationFrame(raf);
     const start = scrollY;
     const begin = performance.now();
-    const time = 420 + Math.min(480, Math.abs(to - start) * 0.9);
+    const time = 520 + Math.min(280, Math.abs(to - start) * 0.35);
+    share = 0;
     const step = (now: number) => {
-      const k = Math.min(1, (now - begin) / time);
-      scrollTo({ top: start + (to - start) * (1 - Math.pow(1 - k, 3)), behavior: 'instant' });
-      raf = k < 1 ? requestAnimationFrame(step) : 0;
-      if (!raf) from = scrollY;
+      share = Math.min(1, Math.max(0, (now - begin) / time));
+      const eased = 1 - Math.pow(1 - share, 4);
+      scrollTo({ top: start + (to - start) * eased, behavior: 'instant' });
+      if (share < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
   }
 
-  function settle() {
-    if (touching || raf) return;
+  function go(direction: 1 | -1) {
     const y = scrollY;
-    // a jump from a link is not a scroll by hand
-    if (!byHand) return void (from = y);
-    byHand = false;
-    const down = y > from;
-    const moved = Math.abs(y - from);
-    from = y;
-    if (moved < 8 || document.activeElement?.matches('input:not([type=checkbox])')) return;
     const points = restingPoints();
-    const before = points.findLast((p) => p <= y + 2) ?? 0;
-    const after = points.find((p) => p > y + 2) ?? before;
-    const half = Math.min(after - before, innerHeight) / 2;
-    const to = down ? after : before;
-    if (Math.abs(to - y) > 4 && Math.abs(to - y) <= half) glide(to);
+    const next = direction > 0 ? points.find((p) => p > y + 6) : points.findLast((p) => p < y - 6);
+    if (next === undefined) return;
+    // never skip text: a long way is taken in steps
+    const most = innerHeight * 0.85;
+    glide(Math.abs(next - y) > innerHeight * 1.25 ? y + direction * most : next);
   }
 
-  const hand = () => {
-    byHand = true;
-    cancelAnimationFrame(raf);
-    raf = 0;
-    clearTimeout(timer);
-    timer = window.setTimeout(settle, PAUSE);
-  };
-  on('wheel', (ev) => !ev.ctrlKey && hand());
-  on('keydown', (ev) => KEYS.includes(ev.key) && !(ev.target as Element).closest('input, button, a') && hand());
-  on('touchstart', () => {
-    touching = true;
-    hand();
-  });
-  on('touchend', () => {
-    touching = false;
-    hand();
-  });
-  on('scroll', () => {
-    if (raf) return;
-    clearTimeout(timer);
-    timer = window.setTimeout(settle, PAUSE);
-  });
+  addEventListener(
+    'wheel',
+    (ev) => {
+      if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || !ev.deltaY) return;
+      ev.preventDefault();
+      const size = Math.abs(ev.deltaY);
+      // a trackpad keeps sending ever smaller steps after the fingers left: that is not a new scroll
+      const fresh = ev.timeStamp - lastWheel > 140 || size > lastSize * 1.4;
+      lastWheel = ev.timeStamp;
+      lastSize = size;
+      if (share < 0.75 || (share < 1 && !fresh) || (!fresh && size < 90)) return;
+      go(ev.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false, signal },
+  );
+  addEventListener(
+    'keydown',
+    (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || (ev.target as Element).closest('input, textarea, select, button, a, summary')) return;
+      const direction = NEXT.includes(ev.key) && !ev.shiftKey ? 1 : BACK.includes(ev.key) || ev.key === ' ' ? -1 : 0;
+      if (!direction) return;
+      ev.preventDefault();
+      if (share >= 0.75) go(direction);
+    },
+    { signal },
+  );
+  // a click on a link takes over
+  addEventListener(
+    'pointerdown',
+    () => {
+      cancelAnimationFrame(raf);
+      share = 1;
+    },
+    { signal, passive: true },
+  );
   return () => {
     events.abort();
-    clearTimeout(timer);
     cancelAnimationFrame(raf);
   };
 }

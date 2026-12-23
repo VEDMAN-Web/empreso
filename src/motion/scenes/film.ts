@@ -40,7 +40,7 @@ export default function film(section: HTMLElement) {
   let going = false;
   let paused = false;
   let looped = false;
-  let open = 0;
+  let open = 1;
   let idle = 0;
   let scene = -1;
   let second = -1;
@@ -164,7 +164,7 @@ export default function film(section: HTMLElement) {
     const vh = innerHeight;
     const box = player.getBoundingClientRect();
     const middle = box.top + box.height / 2;
-    const goal = still || big || started ? 1 : smooth(-middle, -vh * 0.97, -vh * 0.64);
+    const goal = 1;
     open += (goal - open) * (still ? 1 : 1 - Math.exp(-ms / 110));
     if (Math.abs(goal - open) < 0.001) open = goal;
     shapeWindow(player.offsetWidth, player.offsetHeight, big);

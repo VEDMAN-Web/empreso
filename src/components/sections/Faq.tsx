@@ -50,7 +50,12 @@ export function Faq({ title, questions, look }: Props) {
           <Words>{title}</Words>
           <p className="section-lead">Yours not here? Send it with your plan and an advisor will answer it.</p>
           <div className="faq-photo">
-            <Img name="advisor-meeting" alt="An advisor talking a client through the papers" data-parallax={cards ? '1' : undefined} />
+            <Img
+              name="advisor-meeting"
+              sizes="(max-width: 820px) 120vw, 860px"
+              alt="An advisor talking a client through the papers"
+              data-parallax={cards ? '1' : undefined}
+            />
             <a className="btn btn-white" href="#start">
               Ask your question
               <ArrowRight size={cards ? 16 : 17} color="#0A2B5E" />
