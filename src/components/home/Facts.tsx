@@ -7,8 +7,9 @@ const FACTS = [
 
 export function Facts() {
   return (
-    <section className="facts-band" aria-label="UAE residence in numbers">
+    <section className="facts-band">
       <div className="wrap">
+        <h2>UAE residence in numbers</h2>
         <div className="facts">
           {FACTS.map(({ number, after, text }) => (
             <div key={text}>

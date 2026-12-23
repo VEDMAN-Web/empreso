@@ -32,8 +32,8 @@ export function Promises() {
             <div key={title} className="glass pop-in message" style={{ animationDelay: `${k}s` }}>
               <span className="message-icon">
                 <svg
-                  width="21"
-                  height="21"
+                  width="1.3125rem"
+                  height="1.3125rem"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#fff"

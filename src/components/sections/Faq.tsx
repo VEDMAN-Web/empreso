@@ -13,7 +13,16 @@ type Props = {
 };
 
 const Plus = ({ size, color, width }: { size: number; color: string; width: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" aria-hidden>
+  <svg
+    width={`${size / 16}rem`}
+    height={`${size / 16}rem`}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth={width}
+    strokeLinecap="round"
+    aria-hidden
+  >
     <path d="M12 4v16M4 12h16" />
   </svg>
 );

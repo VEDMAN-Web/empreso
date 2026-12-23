@@ -2,8 +2,8 @@ type IconProps = { size?: number; color?: string; width?: number };
 
 export const ArrowRight = ({ size = 16, color = 'currentColor', width = 3 }: IconProps) => (
   <svg
-    width={size}
-    height={size}
+    width={`${size / 16}rem`}
+    height={`${size / 16}rem`}
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
@@ -18,8 +18,8 @@ export const ArrowRight = ({ size = 16, color = 'currentColor', width = 3 }: Ico
 
 export const TickMark = ({ size = 11 }: IconProps) => (
   <svg
-    width={size}
-    height={size}
+    width={`${size / 16}rem`}
+    height={`${size / 16}rem`}
     viewBox="0 0 24 24"
     fill="none"
     stroke="#fff"
@@ -48,7 +48,7 @@ const WINGS = [
 /** The three wings of the logo, without the plane. */
 export function Wings({ height, colors = ['#fff', '#EBC05C', '#fff'] }: { height: number; colors?: string[] }) {
   return (
-    <svg aria-hidden height={height} viewBox="46 24 348 320" style={{ display: 'block', flex: 'none' }}>
+    <svg aria-hidden height={`${height / 16}rem`} viewBox="46 24 348 320" style={{ display: 'block', flex: 'none' }}>
       {WINGS.map((d, i) => (
         <path key={i} fill={colors[i]} d={d} />
       ))}
@@ -58,7 +58,13 @@ export function Wings({ height, colors = ['#fff', '#EBC05C', '#fff'] }: { height
 
 /** The full logo mark: three wings and the plane that flies up along them. */
 export const LogoMark = () => (
-  <svg aria-hidden width="37" height="34" viewBox="46 24 348 320" style={{ display: 'block', flex: 'none', overflow: 'visible' }}>
+  <svg
+    aria-hidden
+    width="2.3125rem"
+    height="2.125rem"
+    viewBox="46 24 348 320"
+    style={{ display: 'block', flex: 'none', overflow: 'visible' }}
+  >
     <path fill="url(#wN)" d="M90 132C130 58 200 40 280 40C330 40 368 36 394 24C364 84 311 102 240 102C180 102 130 106 90 132Z"></path>
     <path
       fill="url(#wG)"
@@ -111,7 +117,7 @@ export const Plane = () => (
 );
 
 export const SmallPlane = () => (
-  <svg width="22" height="22" viewBox="-68 -68 136 136" aria-hidden>
+  <svg width="1.375rem" height="1.375rem" viewBox="-68 -68 136 136" aria-hidden>
     <path
       fill="url(#pR)"
       d="M4 -14C16 -8 40 10 62 26C64 28 64.5 32 64 35L60 34C42 25 22 18 4 17ZM3 38C10 41 18 47 25 53C26.5 54.5 26.5 57 26 59C18 55.5 10 53 3 52Z"

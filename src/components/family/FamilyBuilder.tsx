@@ -76,8 +76,8 @@ export function FamilyBuilder() {
                     <li key={person.id} className="tool-card frost fade-up">
                       <span className="person-icon" style={css({ '--pc': colour })} aria-hidden>
                         <svg
-                          width="26"
-                          height="26"
+                          width="1.625rem"
+                          height="1.625rem"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -108,8 +108,8 @@ export function FamilyBuilder() {
                         )}
                         <button type="button" aria-label={`Remove ${name.toLowerCase()}`} onClick={() => drop(person.id)}>
                           <svg
-                            width="17"
-                            height="17"
+                            width="1.0625rem"
+                            height="1.0625rem"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="#A3260B"
@@ -131,8 +131,8 @@ export function FamilyBuilder() {
                   canAdd.map((kind) => (
                     <button key={kind} type="button" onClick={() => add(kind)}>
                       <svg
-                        width="17"
-                        height="17"
+                        width="1.0625rem"
+                        height="1.0625rem"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -157,7 +157,7 @@ export function FamilyBuilder() {
                   </li>
                 ))}
               </ul>
-              <a className="btn btn-navy" href="#start" style={{ marginTop: 20, width: '100%' }}>
+              <a className="btn btn-navy" href="#start" style={{ marginTop: '1.25rem', width: '100%' }}>
                 Send this to an advisor
               </a>
             </div>

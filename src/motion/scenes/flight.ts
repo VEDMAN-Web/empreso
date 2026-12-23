@@ -8,7 +8,7 @@ const ZOOM = [0.06, 0.3, 0.78, 1.75];
 const DRIFT = [6, 14, 30, 62];
 const RISE = [0, 0.16, 0.32, 0.5];
 const FALL = [0, 22, 60, 150];
-const CHAPTERS = [0.305, 0.53, 0.755];
+const CHAPTERS = [0.27, 0.47, 0.67];
 const FIRST_PASS = 1.7;
 const LAP = 7.6;
 
@@ -25,6 +25,7 @@ export default function flight(hero: HTMLElement) {
   const mist = part(hero, '.mist');
   const dim = part(hero, '[data-dim]');
   const bloom = part(hero, '[data-bloom]');
+  const numbers = hero.nextElementSibling as HTMLElement;
   const plane = part(hero, '.hero-plane');
   const ui = part(hero, '.hero-ui');
   const chapters = parts(hero, '.chapter').map((el) => ({
@@ -162,7 +163,7 @@ export default function flight(hero: HTMLElement) {
     });
 
     const [dayNow, dark] = light(age);
-    const nightNow = Math.max(smooth(p, 0.07, 0.27), dark, still ? 0 : 1 - smooth(age, 0.5, 2.6));
+    const nightNow = Math.max(smooth(p, 0.05, 0.22), dark, still ? 0 : 1 - smooth(age, 0.5, 2.6));
     if (nightNow !== night || dayNow !== day) {
       night = nightNow;
       day = dayNow;
@@ -171,10 +172,12 @@ export default function flight(hero: HTMLElement) {
       mist.style.opacity = String((1 - night * 0.86) * (1 - day * 0.75));
       hero.dataset.nt = night > 0.45 ? '1' : '0';
     }
-    setTone(box.bottom <= innerHeight * 0.72 ? null : box.top < -20 && p > 0.13 && p < 0.9 ? 'flying' : night > 0.4 ? 'night' : 'day');
+    setTone(
+      box.bottom <= innerHeight * 0.72 ? null : box.top < -20 && p > 0.13 && p < 0.79 ? 'flying' : night > 0.4 && p < 0.5 ? 'night' : 'day',
+    );
 
     // the word stands behind the skyline, then lifts away into the night
-    const out = smooth(p, 0.1, 0.3);
+    const out = smooth(p, 0.08, 0.24);
     const path = route(age, vw, w);
     const beam = path.point(path.at)[0];
     if (measured !== vw || count % 60 === 0) {
@@ -197,11 +200,12 @@ export default function flight(hero: HTMLElement) {
     ui.style.opacity = String((1 - away) * (still ? 1 : smooth(age, 1.5, 2.5)));
     ui.style.transform = `translateY(${-away * 60}px)`;
     ui.style.visibility = away > 0.98 ? 'hidden' : 'visible';
-    dim.style.opacity = String(smooth(p, 0.17, 0.27) * (1 - smooth(p, 0.83, 0.9)));
-    bloom.style.opacity = String(smooth(p, 0.83, 0.9));
+    dim.style.opacity = String(smooth(p, 0.12, 0.2) * (1 - smooth(p, 0.75, 0.83)));
+    bloom.style.opacity = String(smooth(p, 0.75, 0.83));
+    if (!still) numbers.style.opacity = String(smooth(p, 0.82, 0.92));
 
     chapters.forEach(({ el, object, text }, k) => {
-      const q = (p - CHAPTERS[k]) / 0.118;
+      const q = (p - CHAPTERS[k]) / 0.105;
       if (still || q <= -1.02 || q >= 1.02) {
         if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden';
         return;

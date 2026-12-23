@@ -5,40 +5,40 @@
 .leads header {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 16px clamp(18px, 2.6cqw, 40px);
+  gap: 0.6875rem;
+  padding: 1rem clamp(1.125rem, 2.6cqw, 2.5rem);
   background: #fff;
   font:
-    700 21px var(--font-brand),
+    700 1.3125rem var(--font-brand),
     sans-serif;
   letter-spacing: 0.13em;
 }
 .leads main {
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin: 0 auto;
-  padding: 32px clamp(18px, 2.6cqw, 40px) 80px;
+  padding: 2rem clamp(1.125rem, 2.6cqw, 2.5rem) 5rem;
 }
 .leads h1 {
-  font-size: clamp(26px, 3cqw, 36px);
+  font-size: clamp(1.625rem, 3cqw, 2.25rem);
 }
 .leads-card {
-  padding: 18px 22px;
-  border-radius: 16px;
+  padding: 1.125rem 1.375rem;
+  border-radius: 1rem;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(18, 24, 58, 0.09);
 }
 .leads-door {
   display: grid;
-  gap: 12px;
-  max-width: 400px;
+  gap: 0.75rem;
+  max-width: 25rem;
   margin: 8vh auto 0;
-  padding: 28px;
+  padding: 1.75rem;
 }
 .leads-door .field-label {
-  margin: 8px 0 -6px;
+  margin: 0.5rem 0 -0.375rem;
 }
 .leads-door p {
-  min-height: 25px;
+  min-height: 1.5625rem;
   font-weight: 700;
   color: #a3260b;
 }
@@ -46,13 +46,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 0.875rem;
+  margin-bottom: 1.375rem;
 }
 .leads-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.625rem;
   margin-left: auto;
 }
 .help {
@@ -61,8 +61,8 @@
 .help summary {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   border-radius: 50%;
   background: #0a2b5e;
   color: #fff;
@@ -73,22 +73,22 @@
 .help p {
   position: absolute;
   z-index: 2;
-  top: 40px;
+  top: 2.5rem;
   left: 0;
-  width: min(330px, 74cqw);
-  padding: 16px 18px;
-  border-radius: 14px;
+  width: min(20.625rem, 74cqw);
+  padding: 1rem 1.125rem;
+  border-radius: 0.875rem;
   background: #0a2b5e;
   color: #fff;
 }
 .site .leads-list {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
 }
 .leads-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
-  gap: 8px 20px;
+  gap: 0.5rem 1.25rem;
   align-items: center;
 }
 .leads-list li[data-done] {
@@ -106,23 +106,23 @@
 .leads-buttons {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.875rem;
 }
 .leads-buttons .btn {
-  min-width: 128px;
+  min-width: 8rem;
 }
 .leads-delete summary {
-  min-height: 44px;
-  line-height: 44px;
+  min-height: 2.75rem;
+  line-height: 2.75rem;
   cursor: pointer;
   color: #a3260b;
   font-weight: 600;
   list-style: none;
 }
 .site .leads-delete button {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 10px;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 0.625rem;
   background: #a3260b;
   color: #fff;
   font-weight: 700;

@@ -33,13 +33,13 @@ export function VisaRow() {
                 <div
                   className="abs paper-chip"
                   aria-hidden
-                  style={{ left: 18, bottom: 18, padding: '14px 16px', width: 'min(84%, 262px)' }}
+                  style={{ left: '1.125rem', bottom: '1.125rem', padding: '0.875rem 1rem', width: 'min(84%, 16.375rem)' }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 15 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: '0.9375rem' }}>
                     <span>Stay until {new Date().getFullYear() + 10}</span>
                     <span style={{ color: '#0F7A54' }}>Renewable</span>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 4, marginTop: 11 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '0.25rem', marginTop: '0.6875rem' }}>
                     {YEARS.map((year) => (
                       <span key={year} className="visa-year" style={{ animationDelay: `${year * 0.16}s` }} />
                     ))}
@@ -51,7 +51,7 @@ export function VisaRow() {
                   Golden Visa
                 </Link>
               </h3>
-              <p style={{ marginTop: 5, color: '#454B6B' }}>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 For investors, founders and top talent. Live here for 5 or 10 years without a sponsor.
               </p>
               <a className="text-link" href="#checklist" data-goal="0" style={{ textDecoration: 'none' }}>
@@ -62,7 +62,7 @@ export function VisaRow() {
                 className="text-link"
                 href="/golden-visa"
                 aria-label="Full guide: Golden Visa"
-                style={{ textDecoration: 'none', marginLeft: 20 }}
+                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
               >
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -77,16 +77,20 @@ export function VisaRow() {
                   style={{ objectPosition: '50% 30%' }}
                 />
                 <span className="glare" aria-hidden></span>
-                <div className="abs" aria-hidden style={{ left: 18, bottom: 18, display: 'grid', gap: 8, fontWeight: 700, fontSize: 15 }}>
+                <div
+                  className="abs"
+                  aria-hidden
+                  style={{ left: '1.125rem', bottom: '1.125rem', display: 'grid', gap: '0.5rem', fontWeight: 700, fontSize: '0.9375rem' }}
+                >
                   <div
                     className="paper-chip pop-in"
-                    style={{ padding: '10px 14px', color: '#6A6F8C', textDecoration: 'line-through', justifySelf: 'start' }}
+                    style={{ padding: '0.625rem 0.875rem', color: '#6A6F8C', textDecoration: 'line-through', justifySelf: 'start' }}
                   >
                     Sponsor: employer
                   </div>
                   <div
                     className="paper-chip pop-in"
-                    style={{ padding: '10px 14px', display: 'flex', gap: 9, alignItems: 'center', animationDelay: '.7s' }}
+                    style={{ padding: '0.625rem 0.875rem', display: 'flex', gap: '0.5625rem', alignItems: 'center', animationDelay: '.7s' }}
                   >
                     <Tick />
                     Sponsor: yourself
@@ -98,7 +102,7 @@ export function VisaRow() {
                   Green Visa
                 </Link>
               </h3>
-              <p style={{ marginTop: 5, color: '#454B6B' }}>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 For freelancers and skilled people. Five years, and your stay is not tied to one job.
               </p>
               <a className="text-link" href="#checklist" data-goal="1" style={{ textDecoration: 'none' }}>
@@ -109,7 +113,7 @@ export function VisaRow() {
                 className="text-link"
                 href="/green-visa"
                 aria-label="Full guide: Green Visa"
-                style={{ textDecoration: 'none', marginLeft: 20 }}
+                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
               >
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -122,13 +126,13 @@ export function VisaRow() {
                 <div
                   className="abs paper-chip"
                   aria-hidden
-                  style={{ left: 18, bottom: 18, padding: '13px 16px', width: 'min(66%, 220px)' }}
+                  style={{ left: '1.125rem', bottom: '1.125rem', padding: '0.8125rem 1rem', width: 'min(66%, 13.75rem)' }}
                 >
-                  <div style={{ fontWeight: 700, fontSize: 15 }}>Job offer</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9375rem' }}>Job offer</div>
                   <svg
                     viewBox="0 0 180 46"
                     width="100%"
-                    height="46"
+                    height="2.875rem"
                     fill="none"
                     stroke="#0A2B5E"
                     strokeWidth="2.6"
@@ -147,11 +151,11 @@ export function VisaRow() {
                     className="pop-in"
                     style={{
                       display: 'flex',
-                      gap: 8,
+                      gap: '0.5rem',
                       alignItems: 'center',
                       fontWeight: 700,
-                      fontSize: 15,
-                      marginTop: 7,
+                      fontSize: '0.9375rem',
+                      marginTop: '0.4375rem',
                       animationDelay: '2.9s',
                     }}
                   >
@@ -165,7 +169,7 @@ export function VisaRow() {
                   Work visa
                 </Link>
               </h3>
-              <p style={{ marginTop: 5, color: '#454B6B' }}>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 Your employer sponsors you. We get your side of the papers right the first time.
               </p>
               <a className="text-link" href="#checklist" data-goal="2" style={{ textDecoration: 'none' }}>
@@ -176,7 +180,7 @@ export function VisaRow() {
                 className="text-link"
                 href="/work-visa"
                 aria-label="Full guide: Work visa"
-                style={{ textDecoration: 'none', marginLeft: 20 }}
+                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
               >
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -186,10 +190,14 @@ export function VisaRow() {
               <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #D6E8FB, #E6E3FD)' }}>
                 <Img name="downtown-dubai" alt="Downtown Dubai from the air" sizes="(max-width: 820px) 200px, 230px" />
                 <span className="glare" aria-hidden></span>
-                <div className="abs" aria-hidden style={{ left: 18, bottom: 18, display: 'grid', gap: 8, fontSize: 15, fontWeight: 700 }}>
-                  <div className="paper-chip" style={{ padding: '10px 14px', width: 206 }}>
+                <div
+                  className="abs"
+                  aria-hidden
+                  style={{ left: '1.125rem', bottom: '1.125rem', display: 'grid', gap: '0.5rem', fontSize: '0.9375rem', fontWeight: 700 }}
+                >
+                  <div className="paper-chip" style={{ padding: '0.625rem 0.875rem', width: '12.875rem' }}>
                     <div style={{ color: '#5A6080', fontWeight: 600 }}>Company name</div>
-                    <div style={{ display: 'flex', alignItems: 'center', height: 25, fontSize: 18 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', height: '1.5625rem', fontSize: '1.125rem' }}>
                       <span
                         style={{
                           fontFamily: 'ui-monospace, monospace',
@@ -197,21 +205,21 @@ export function VisaRow() {
                           overflow: 'hidden',
                           whiteSpace: 'nowrap',
                           width: '9.6ch',
-                          fontSize: 16,
+                          fontSize: '1rem',
                           animation: 'ty 8s infinite steps(24)',
                         }}
                       >
                         Your name
                       </span>
-                      <span style={{ width: 2, height: 19, background: '#C4902F' }}></span>
+                      <span style={{ width: 2, height: '1.1875rem', background: '#C4902F' }}></span>
                     </div>
                   </div>
                   <div
                     className="paper-chip pop-in"
                     style={{
-                      padding: '10px 14px',
+                      padding: '0.625rem 0.875rem',
                       display: 'flex',
-                      gap: 9,
+                      gap: '0.5625rem',
                       alignItems: 'center',
                       justifySelf: 'start',
                       animationDelay: '2.4s',
@@ -227,7 +235,9 @@ export function VisaRow() {
                   Company setup
                 </Link>
               </h3>
-              <p style={{ marginTop: 5, color: '#454B6B' }}>Pick the right licence and place, then add visas for you and your team.</p>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
+                Pick the right licence and place, then add visas for you and your team.
+              </p>
               <a className="text-link" href="#checklist" data-goal="3" style={{ textDecoration: 'none' }}>
                 See its papers
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -236,7 +246,7 @@ export function VisaRow() {
                 className="text-link"
                 href="/company-setup"
                 aria-label="Full guide: Company setup"
-                style={{ textDecoration: 'none', marginLeft: 20 }}
+                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
               >
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -254,22 +264,45 @@ export function VisaRow() {
                 <div
                   className="abs"
                   aria-hidden
-                  style={{ left: 18, bottom: 18, display: 'grid', gap: 7, fontSize: 15, fontWeight: 700, justifyItems: 'start' }}
+                  style={{
+                    left: '1.125rem',
+                    bottom: '1.125rem',
+                    display: 'grid',
+                    gap: '0.4375rem',
+                    fontSize: '0.9375rem',
+                    fontWeight: 700,
+                    justifyItems: 'start',
+                  }}
                 >
-                  <div className="paper-chip pop-in" style={{ padding: '9px 14px', display: 'flex', gap: 9, alignItems: 'center' }}>
+                  <div
+                    className="paper-chip pop-in"
+                    style={{ padding: '0.5625rem 0.875rem', display: 'flex', gap: '0.5625rem', alignItems: 'center' }}
+                  >
                     <Tick />
                     You
                   </div>
                   <div
                     className="paper-chip pop-in"
-                    style={{ padding: '9px 14px', display: 'flex', gap: 9, alignItems: 'center', animationDelay: '.6s' }}
+                    style={{
+                      padding: '0.5625rem 0.875rem',
+                      display: 'flex',
+                      gap: '0.5625rem',
+                      alignItems: 'center',
+                      animationDelay: '.6s',
+                    }}
                   >
                     <Tick />
                     Husband or wife
                   </div>
                   <div
                     className="paper-chip pop-in"
-                    style={{ padding: '9px 14px', display: 'flex', gap: 9, alignItems: 'center', animationDelay: '1.2s' }}
+                    style={{
+                      padding: '0.5625rem 0.875rem',
+                      display: 'flex',
+                      gap: '0.5625rem',
+                      alignItems: 'center',
+                      animationDelay: '1.2s',
+                    }}
                   >
                     <Tick />
                     Children
@@ -281,7 +314,9 @@ export function VisaRow() {
                   Family visa
                 </Link>
               </h3>
-              <p style={{ marginTop: 5, color: '#454B6B' }}>Their stay is linked to yours. We plan both together and match the dates.</p>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
+                Their stay is linked to yours. We plan both together and match the dates.
+              </p>
               <a className="text-link" href="#checklist" data-goal="4" style={{ textDecoration: 'none' }}>
                 See its papers
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -290,7 +325,7 @@ export function VisaRow() {
                 className="text-link"
                 href="/family-visa"
                 aria-label="Full guide: Family visa"
-                style={{ textDecoration: 'none', marginLeft: 20 }}
+                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
               >
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
@@ -308,7 +343,14 @@ export function VisaRow() {
                 <div
                   className="abs paper-chip"
                   aria-hidden
-                  style={{ left: 18, bottom: 18, padding: '6px 16px', width: 'min(64%, 212px)', fontSize: 15, fontWeight: 700 }}
+                  style={{
+                    left: '1.125rem',
+                    bottom: '1.125rem',
+                    padding: '0.375rem 1rem',
+                    width: 'min(64%, 13.25rem)',
+                    fontSize: '0.9375rem',
+                    fontWeight: 700,
+                  }}
                 >
                   <div
                     className="pop-in"
@@ -316,7 +358,7 @@ export function VisaRow() {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      minHeight: 36,
+                      minHeight: '2.25rem',
                       borderBottom: '1px solid #E3E4EF',
                     }}
                   >
@@ -329,7 +371,7 @@ export function VisaRow() {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      minHeight: 36,
+                      minHeight: '2.25rem',
                       borderBottom: '1px solid #E3E4EF',
                       animationDelay: '.7s',
                     }}
@@ -343,7 +385,7 @@ export function VisaRow() {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      minHeight: 36,
+                      minHeight: '2.25rem',
                       animationDelay: '1.4s',
                     }}
                   >
@@ -353,7 +395,7 @@ export function VisaRow() {
                 </div>
               </div>
               <h3>After you land</h3>
-              <p style={{ marginTop: 5, color: '#454B6B' }}>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 We book your medical and fingerprints and tell you where to go, until the ID arrives.
               </p>
               <a className="text-link" href="#steps" style={{ textDecoration: 'none' }}>
@@ -364,8 +406,8 @@ export function VisaRow() {
           </div>
           <button className="visa-arrow prev" type="button" data-magnet="1" aria-label="Previous visa">
             <svg
-              width="20"
-              height="20"
+              width="1.25rem"
+              height="1.25rem"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

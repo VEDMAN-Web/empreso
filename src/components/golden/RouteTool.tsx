@@ -85,7 +85,7 @@ export function RouteTool() {
             <div className="tool-card frost route-panel" aria-live="polite">
               <div className="fade-up" key={name}>
                 <h3>{name}</h3>
-                <p style={{ margin: '8px 0 18px', fontSize: 17, color: '#454B6B' }}>{about}</p>
+                <p style={{ margin: '0.5rem 0 1.125rem', fontSize: '1.0625rem', color: '#454B6B' }}>{about}</p>
                 <ul className="check-list">
                   {needs.map((need) => (
                     <li key={need}>
@@ -94,7 +94,15 @@ export function RouteTool() {
                     </li>
                   ))}
                 </ul>
-                <p style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid rgba(18,24,58,.12)', fontSize: 16, color: '#454B6B' }}>
+                <p
+                  style={{
+                    marginTop: '1.125rem',
+                    paddingTop: '1rem',
+                    borderTop: '1px solid rgba(18,24,58,.12)',
+                    fontSize: '1rem',
+                    color: '#454B6B',
+                  }}
+                >
                   {note}
                 </p>
               </div>

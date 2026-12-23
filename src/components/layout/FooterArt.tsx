@@ -52,8 +52,8 @@ export const FooterWordmark = () => (
 export const ContactIcons = {
   whatsapp: (
     <svg
-      width="21"
-      height="21"
+      width="1.3125rem"
+      height="1.3125rem"
       viewBox="0 0 24 24"
       fill="none"
       stroke="#3A2503"
@@ -67,8 +67,8 @@ export const ContactIcons = {
   ),
   email: (
     <svg
-      width="21"
-      height="21"
+      width="1.3125rem"
+      height="1.3125rem"
       viewBox="0 0 24 24"
       fill="none"
       stroke="#3A2503"
@@ -82,8 +82,8 @@ export const ContactIcons = {
   ),
   office: (
     <svg
-      width="21"
-      height="21"
+      width="1.3125rem"
+      height="1.3125rem"
       viewBox="0 0 24 24"
       fill="none"
       stroke="#3A2503"

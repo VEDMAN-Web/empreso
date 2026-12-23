@@ -66,7 +66,7 @@ export function BoardingPass() {
           </div>
           <div className="pass-stub-body">
             <span className="big">DXB</span>
-            <span style={{ marginTop: -8, fontSize: 15, fontWeight: 600, color: '#565C7B' }}>Dubai</span>
+            <span style={{ marginTop: '-0.5rem', fontSize: '0.9375rem', fontWeight: 600, color: '#565C7B' }}>Dubai</span>
             <span className="stub-row">
               <small>Passenger</small>
               <b>You</b>

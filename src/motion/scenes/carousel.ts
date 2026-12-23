@@ -1,5 +1,5 @@
 // The visa row: swipes by itself, loops for ever, and can be dragged.
-import { calm, clamp, onFrame, part, parts, smooth } from '../ticker';
+import { calm, clamp, onFrame, part, parts, smooth, rem } from '../ticker';
 
 const HOLD = 4200;
 const GLOW = ['#FFE3C4', '#CDEFDF', '#DEDBFF', '#CCE2FC', '#FFD9E0', '#CBECF1'];
@@ -28,7 +28,7 @@ export default function carousel(box: HTMLElement) {
 
   const measure = () => {
     const vw = innerWidth;
-    step = cards[0].offsetWidth + (vw > 1080 ? 36 : vw > 820 ? 24 : 16);
+    step = cards[0].offsetWidth + (vw > 1080 ? 2.25 : vw > 820 ? 1.5 : 1) * rem();
   };
   const resized = new ResizeObserver(measure);
   resized.observe(cards[0]);

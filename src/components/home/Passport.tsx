@@ -4,6 +4,9 @@ import { Tick, Guilloche } from '@/components/ui/Icons';
 import { Words } from '@/components/ui/Words';
 import { css } from '@/lib/css';
 
+// one stop for each page of the passport
+const STOPS = [0.23, 0.47, 0.7, 0.95];
+
 export function Passport() {
   return (
     <Scene name="passport" className="passport" id="steps">
@@ -86,23 +89,47 @@ export function Passport() {
                   <h3>File check</h3>
                   <div className="scan-box">
                     <div className="scan-photo">
-                      <svg viewBox="0 0 84 92" width="70" height="77" fill="#7F88BC">
+                      <svg viewBox="0 0 84 92" width="4.375rem" height="4.8125rem" fill="#7F88BC">
                         <circle cx="42" cy="36" r="19"></circle>
                         <path d="M6 96c0-24 16-36 36-36s36 12 36 36z"></path>
                       </svg>
                     </div>
                     <div className="scan-lines">
                       <div>
-                        <div style={{ height: 7, width: '44%', borderRadius: 4, background: '#D9DBEA' }}></div>
-                        <div style={{ height: 11, width: '86%', borderRadius: 4, background: '#8E96C4', marginTop: 5 }}></div>
+                        <div style={{ height: '0.4375rem', width: '44%', borderRadius: '0.25rem', background: '#D9DBEA' }}></div>
+                        <div
+                          style={{
+                            height: '0.6875rem',
+                            width: '86%',
+                            borderRadius: '0.25rem',
+                            background: '#8E96C4',
+                            marginTop: '0.3125rem',
+                          }}
+                        ></div>
                       </div>
                       <div>
-                        <div style={{ height: 7, width: '44%', borderRadius: 4, background: '#D9DBEA' }}></div>
-                        <div style={{ height: 11, width: '64%', borderRadius: 4, background: '#8E96C4', marginTop: 5 }}></div>
+                        <div style={{ height: '0.4375rem', width: '44%', borderRadius: '0.25rem', background: '#D9DBEA' }}></div>
+                        <div
+                          style={{
+                            height: '0.6875rem',
+                            width: '64%',
+                            borderRadius: '0.25rem',
+                            background: '#8E96C4',
+                            marginTop: '0.3125rem',
+                          }}
+                        ></div>
                       </div>
                       <div>
-                        <div style={{ height: 7, width: '44%', borderRadius: 4, background: '#D9DBEA' }}></div>
-                        <div style={{ height: 11, width: '74%', borderRadius: 4, background: '#8E96C4', marginTop: 5 }}></div>
+                        <div style={{ height: '0.4375rem', width: '44%', borderRadius: '0.25rem', background: '#D9DBEA' }}></div>
+                        <div
+                          style={{
+                            height: '0.6875rem',
+                            width: '74%',
+                            borderRadius: '0.25rem',
+                            background: '#8E96C4',
+                            marginTop: '0.3125rem',
+                          }}
+                        ></div>
                       </div>
                     </div>
                     <span className="scan-beam"></span>
@@ -283,8 +310,8 @@ export function Passport() {
                     className="cover-emblem"
                     aria-hidden
                     viewBox="0 0 100 100"
-                    width="158"
-                    height="158"
+                    width="9.875rem"
+                    height="9.875rem"
                     fill="none"
                     stroke="#F1CF80"
                     strokeWidth="1.6"
@@ -302,8 +329,8 @@ export function Passport() {
                   <svg
                     aria-hidden
                     viewBox="0 0 100 100"
-                    width="150"
-                    height="150"
+                    width="9.375rem"
+                    height="9.375rem"
                     fill="none"
                     stroke="#B47D20"
                     strokeWidth="1.6"
@@ -322,7 +349,9 @@ export function Passport() {
           </div>
         </div>
       </div>
-      <i className="checklist-mark" id="checklist" />
+      {STOPS.map((at, k) => (
+        <i key={at} className="stop" id={k === 1 ? 'checklist' : undefined} style={css({ '--at': at })} />
+      ))}
     </Scene>
   );
 }

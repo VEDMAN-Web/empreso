@@ -149,7 +149,7 @@ export function PapersTool() {
                     ? `One thing left: ${lowerFirst(missing[0].text)}.`
                     : 'Missing something? Ask us. There may be another way in.'}
               </p>
-              <a className="btn btn-white" href="#start" style={{ marginTop: 6, background: '#fff' }}>
+              <a className="btn btn-white" href="#start" style={{ marginTop: '0.375rem', background: '#fff' }}>
                 Check my papers
               </a>
             </div>

@@ -58,8 +58,8 @@ export function ZoneQuiz() {
                 <span style={{ right: 0 }}>Free zone</span>
                 <i>
                   <svg
-                    width="20"
-                    height="20"
+                    width="1.25rem"
+                    height="1.25rem"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="#0A2B5E"
@@ -71,8 +71,8 @@ export function ZoneQuiz() {
                   </svg>
                 </i>
               </div>
-              <h3 style={{ fontSize: 26, letterSpacing: '-.035em' }}>{answer.title}</h3>
-              <p style={{ margin: '8px 0 18px', fontSize: 17, color: '#454B6B' }}>{answer.text}</p>
+              <h3 style={{ fontSize: '1.625rem', letterSpacing: '-.035em' }}>{answer.title}</h3>
+              <p style={{ margin: '0.5rem 0 1.125rem', fontSize: '1.0625rem', color: '#454B6B' }}>{answer.text}</p>
               <a className="btn btn-navy" href="#start">
                 Plan my company
               </a>

@@ -49,7 +49,7 @@ export function Steps({ content }: { content: ServiceContent['steps'] }) {
                   key={i}
                   className="path-dot"
                   data-dot={at.toFixed(4)}
-                  style={{ left: `${(at * 100).toFixed(2)}%`, top: `${height(at).toFixed(1)}px` }}
+                  style={{ left: `${(at * 100).toFixed(2)}%`, top: `${((height(at) / 120) * 100).toFixed(1)}%` }}
                 />
               );
             })}

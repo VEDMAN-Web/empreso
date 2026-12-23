@@ -7,7 +7,8 @@ export default function path(box: HTMLElement) {
   const track = plane.parentElement!;
   const dots = parts(box, '[data-dot]');
   const steps = parts(box, '.path-steps li');
-  const height = (x: number) => 60 - 30 * Math.sin(x * Math.PI * 2.4 + 0.4);
+  // the same curve as the drawn line, whose box is 120 units tall
+  const height = (x: number) => ((60 - 30 * Math.sin(x * Math.PI * 2.4 + 0.4)) * track.offsetHeight) / 120;
   let k = 0;
   return onFrame(box, (time) => {
     const down = isPhone();

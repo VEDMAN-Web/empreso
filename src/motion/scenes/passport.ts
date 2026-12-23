@@ -1,7 +1,7 @@
 // A passport that opens, gets stamped and turns its pages as you scroll.
 import { calm, clamp, mouse, onFrame, part, parts, smooth } from '../ticker';
 
-const STAMP_AT = [0.1, 0.345, 0.585, 0.815];
+const STAMP_AT = [0.15, 0.345, 0.585, 0.815];
 const STEP_END = [0.33, 0.57, 0.8, 1.01];
 
 export default function passport(section: HTMLElement) {
@@ -23,7 +23,7 @@ export default function passport(section: HTMLElement) {
     if (count++ % 60 === 0) stickyTop = parseFloat(getComputedStyle(pin).top) || 0;
     const raw = clamp(-(box.top - stickyTop) / Math.max(1, box.height - pin.clientHeight));
     q = still ? 0.24 : q + (raw - q) * 0.14;
-    const open = smooth(q, 0.03, 0.13);
+    const open = smooth(q, 0.09, 0.18);
     const turned = [open, smooth(q, 0.29, 0.37), smooth(q, 0.53, 0.61), smooth(q, 0.76, 0.84)];
     leaves.forEach((leaf, k) => {
       const t = turned[k];

@@ -7,10 +7,10 @@ export function GoldCard() {
       <span className="gold-glow" aria-hidden></span>
       <div className="gold-card" role="img" aria-label="Sample Golden Visa card">
         <Guilloche />
-        <b style={{ left: '8%', top: '9%', fontSize: 'clamp(20px, 2.3cqw, 31px)' }}>Golden Visa</b>
+        <b style={{ left: '8%', top: '9%', fontSize: 'clamp(1.25rem, 2.3cqw, 1.9375rem)' }}>Golden Visa</b>
         <span className="card-chip"></span>
-        <b style={{ right: '8%', bottom: '9%', fontSize: 'clamp(30px, 3.9cqw, 54px)' }}>10 years</b>
-        <span style={{ position: 'absolute', left: '8%', bottom: '11%', fontWeight: 700, fontSize: 15 }}>Sample card</span>
+        <b style={{ right: '8%', bottom: '9%', fontSize: 'clamp(1.875rem, 3.9cqw, 3.375rem)' }}>10 years</b>
+        <span style={{ position: 'absolute', left: '8%', bottom: '11%', fontWeight: 700, fontSize: '0.9375rem' }}>Sample card</span>
         <span className="gold-sheen"></span>
       </div>
       <span className="gold-tag" style={{ left: 0, bottom: '8%' }}>

@@ -1,5 +1,5 @@
 // The boarding pass swings in, and a small plane keeps flying from Mumbai to Dubai on it.
-import { calm, mouse, onFrame, part } from '../ticker';
+import { calm, mouse, onFrame, part, rem } from '../ticker';
 
 export default function boardingPass(stage: HTMLElement) {
   const still = calm();
@@ -15,8 +15,9 @@ export default function boardingPass(stage: HTMLElement) {
     const w = plane.parentElement!.offsetWidth;
     const q = still ? 0.5 : Math.min(1, (age * 0.24) % 1.35);
     const x = 0.13 + q * 0.74;
-    const y = 40 - 112 * q * (1 - q);
-    const angle = Math.atan2(-112 * (1 - 2 * q) * 0.02, w * 0.02) * 57.3 + 90;
+    const u = rem();
+    const y = (2.5 - 7 * q * (1 - q)) * u;
+    const angle = Math.atan2(-7 * u * (1 - 2 * q) * 0.02, w * 0.02) * 57.3 + 90;
     plane.style.transform = `translate(${(x * w).toFixed(1)}px,${y.toFixed(1)}px) rotate(${angle.toFixed(1)}deg)`;
   });
 }

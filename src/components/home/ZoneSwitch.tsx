@@ -120,8 +120,8 @@ export function ZoneSwitch() {
                   </div>
                   <span className="desktop-only zone-mark" aria-hidden style={{ background: colour }}>
                     <svg
-                      width="16"
-                      height="16"
+                      width="1rem"
+                      height="1rem"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="#fff"

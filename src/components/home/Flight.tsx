@@ -1,6 +1,10 @@
 import { ArrowRight, Plane, Guilloche } from '@/components/ui/Icons';
 import { Scene } from '@/components/ui/Scene';
+import { css } from '@/lib/css';
 import { Skyline } from './Skyline';
+
+// where the flight likes to rest: one stop for each chapter, and the numbers at the end
+const STOPS = [0.27, 0.47, 0.67, 1];
 
 export function Flight() {
   return (
@@ -70,7 +74,7 @@ export function Flight() {
               <p>
                 <b
                   className="mobile-only"
-                  style={{ font: '800 24px/1.1 var(--font-display), sans-serif', letterSpacing: '-.03em', marginBottom: 8 }}
+                  style={{ font: '800 1.5rem/1.1 var(--font-display), sans-serif', letterSpacing: '-.03em', marginBottom: '0.5rem' }}
                 >
                   We handle the paperwork.
                 </b>
@@ -89,8 +93,8 @@ export function Flight() {
                 <a className="btn btn-white" data-magnet="1" href="#first-chapter" data-fly-in="1">
                   Fly in
                   <svg
-                    width="16"
-                    height="16"
+                    width="1rem"
+                    height="1rem"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="#0A2B5E"
@@ -166,14 +170,17 @@ export function Flight() {
               <div className="mini-passports">
                 <div
                   className="mini-passport"
-                  style={{ background: 'linear-gradient(140deg, #6E1F33, #42101E)', transform: 'translate(-58px, 14px) rotate(-14deg)' }}
+                  style={{
+                    background: 'linear-gradient(140deg, #6E1F33, #42101E)',
+                    transform: 'translate(-3.625rem, 0.875rem) rotate(-14deg)',
+                  }}
                 >
                   <svg
                     className="cover-emblem"
                     aria-hidden
                     viewBox="0 0 100 100"
-                    width="110"
-                    height="110"
+                    width="6.875rem"
+                    height="6.875rem"
                     fill="none"
                     stroke="#F1CF80"
                     strokeWidth="1.6"
@@ -189,15 +196,15 @@ export function Flight() {
                   className="mini-passport"
                   style={{
                     background: 'linear-gradient(140deg, #145A4C, #08332B)',
-                    transform: 'translate(58px, 16px) rotate(13deg) translateZ(20px)',
+                    transform: 'translate(3.625rem, 1rem) rotate(13deg) translateZ(1.25rem)',
                   }}
                 >
                   <svg
                     className="cover-emblem"
                     aria-hidden
                     viewBox="0 0 100 100"
-                    width="110"
-                    height="110"
+                    width="6.875rem"
+                    height="6.875rem"
                     fill="none"
                     stroke="#F1CF80"
                     strokeWidth="1.6"
@@ -211,14 +218,14 @@ export function Flight() {
                 </div>
                 <div
                   className="mini-passport"
-                  style={{ background: 'linear-gradient(140deg, #1C4A93, #071F47)', transform: 'translateZ(48px)' }}
+                  style={{ background: 'linear-gradient(140deg, #1C4A93, #071F47)', transform: 'translateZ(3rem)' }}
                 >
                   <svg
                     className="cover-emblem"
                     aria-hidden
                     viewBox="0 0 100 100"
-                    width="110"
-                    height="110"
+                    width="6.875rem"
+                    height="6.875rem"
                     fill="none"
                     stroke="#F1CF80"
                     strokeWidth="1.6"
@@ -249,7 +256,9 @@ export function Flight() {
           }}
         ></div>
       </div>
-      <i className="chapter-mark" id="first-chapter" />
+      {STOPS.map((at, k) => (
+        <i key={at} className="stop" id={k ? undefined : 'first-chapter'} style={css({ '--at': at })} />
+      ))}
     </Scene>
   );
 }

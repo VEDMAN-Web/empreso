@@ -32,7 +32,7 @@ export function Film() {
             </p>
             <div className="film-bar">
               <button className="film-btn" type="button" data-action="play" data-v="0" aria-label="Play">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
+                <svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden>
                   <g data-ic="0">
                     <path className="so" d="M8 5.5v13l10.5-6.5z"></path>
                   </g>
@@ -60,7 +60,7 @@ export function Film() {
                 </div>
               </div>
               <button className="film-btn" type="button" data-action="mute" data-v="0" aria-label="Turn sound on">
-                <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden>
+                <svg width="1.4375rem" height="1.4375rem" viewBox="0 0 24 24" aria-hidden>
                   <g data-ic="0">
                     <path className="so" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path>
                     <path d="M16 9.5l5 5M21 9.5l-5 5"></path>
@@ -72,7 +72,7 @@ export function Film() {
                 </svg>
               </button>
               <button className="film-btn" type="button" data-action="full" data-v="0" aria-label="Full screen">
-                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
+                <svg width="1.375rem" height="1.375rem" viewBox="0 0 24 24" aria-hidden>
                   <g data-ic="0">
                     <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>
                   </g>
@@ -84,7 +84,7 @@ export function Film() {
             </div>
             <div className="film-open">
               <button className="film-play" type="button" data-action="start" aria-label="Watch the film, 30 seconds">
-                <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden>
+                <svg width="2.25rem" height="2.25rem" viewBox="0 0 24 24" aria-hidden>
                   <path fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M7 5v14l11.5-7z"></path>
                 </svg>
               </button>

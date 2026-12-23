@@ -15,6 +15,8 @@ export const mouse = { x: 0, y: 0, toX: 0, toY: 0 };
 
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const isPhone = () => matchMedia('(max-width: 820px)').matches;
+/** The base text size in pixels. The whole site is measured in it. */
+export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 export const isLite = () => document.documentElement.dataset.lite === '1';
 
 function loop(time: number) {
