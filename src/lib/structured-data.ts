@@ -1,3 +1,4 @@
+import { FILM } from '@/content/film';
 import type { ServiceContent } from '@/content/types';
 import { CONTACT, SITE_URL, type Question } from './site';
 
@@ -23,6 +24,19 @@ export const organization = {
 };
 
 export const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Empreso', url: SITE_URL, publisher: ORG };
+
+export const filmVideo = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: FILM.name,
+  description: FILM.description,
+  thumbnailUrl: `${SITE_URL}/images/film-poster-1200.webp`,
+  contentUrl: `${SITE_URL}/film/empreso.mp4`,
+  uploadDate: `${FILM.uploaded}T00:00:00+04:00`,
+  duration: `PT${Math.round(FILM.seconds)}S`,
+  transcript: FILM.words,
+  publisher: ORG,
+};
 
 export const faqPage = (questions: Question[]) => ({
   '@context': 'https://schema.org',

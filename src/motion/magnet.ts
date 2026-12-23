@@ -56,6 +56,7 @@ export function magnet(root: HTMLElement) {
 
   /** One step on from `y`, where the page rested. A long swipe may already be further than that step. */
   function go(direction: 1 | -1, y = scrollY) {
+    if (document.fullscreenElement) return;
     const points = restingPoints();
     const next = direction > 0 ? points.find((p) => p > y + 6) : points.findLast((p) => p < y - 6);
     if (next === undefined) return;

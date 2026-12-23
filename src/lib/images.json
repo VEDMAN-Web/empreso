@@ -84,25 +84,20 @@
     "height": 1099,
     "widths": [480, 800, 1200, 1600]
   },
-  "film-family": {
-    "width": 2400,
-    "height": 1350,
-    "widths": [480, 800, 1200, 1800, 2400]
-  },
-  "film-first-look": {
-    "width": 2400,
-    "height": 1350,
-    "widths": [480, 800, 1200, 1800, 2400]
-  },
-  "freelancer-home": {
-    "width": 1250,
-    "height": 1067,
-    "widths": [480, 800, 1250]
+  "film-poster": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [480, 800, 1200, 1920]
   },
   "freelancer": {
     "width": 1000,
     "height": 1067,
     "widths": [480, 800, 1000]
+  },
+  "freelancer-home": {
+    "width": 1250,
+    "height": 1067,
+    "widths": [480, 800, 1250]
   },
   "golden-dining-room": {
     "width": 2400,

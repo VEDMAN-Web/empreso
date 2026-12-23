@@ -17,7 +17,7 @@ const config: NextConfig = {
       ],
     },
     {
-      source: '/images/:path*',
+      source: '/:folder(images|film)/:path*',
       headers: [{ key: 'Cache-Control', value: `public, max-age=${30 * DAY}, stale-while-revalidate=${300 * DAY}` }],
     },
   ],

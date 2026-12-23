@@ -11,7 +11,7 @@ import { Start } from '@/components/sections/Start';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { HOME_META, HOME_QUESTIONS } from '@/content/home';
 import { pageMetadata } from '@/lib/metadata';
-import { faqPage, website } from '@/lib/structured-data';
+import { faqPage, filmVideo, website } from '@/lib/structured-data';
 import '@/styles/home.css';
 
 export const metadata = pageMetadata({ ...HOME_META, path: '/' });
@@ -37,7 +37,7 @@ const MENU = {
 export default function Home() {
   return (
     <Shell home={MENU} questions={HOME_QUESTIONS}>
-      <JsonLd data={[website, faqPage(HOME_QUESTIONS)]} />
+      <JsonLd data={[website, filmVideo, faqPage(HOME_QUESTIONS)]} />
       <Flight />
       <Film />
       <VisaRow />
