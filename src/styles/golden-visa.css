@@ -208,16 +208,13 @@
   --fw: 1.5rem;
   --fh: 2.25rem;
 }
-.board-clock .flaps {
-  align-items: center;
-}
-.board-clock .flaps u {
+.board-clock u {
   text-decoration: none;
   font:
     800 1.25rem/1 var(--font-display),
     sans-serif;
   color: #f6dc92;
-  padding: 0 2px;
+  margin: 0 -0.375rem;
 }
 .board-row {
   display: grid;
@@ -298,57 +295,22 @@
   animation-play-state: paused !important;
 }
 .flaps {
-  display: flex;
-  justify-content: flex-start;
-  gap: 2px;
+  display: block;
+  width: calc(var(--fw) * var(--n, 1) + 2px * (var(--n, 1) - 1));
+  height: var(--fh);
+  color: #f5f2e8;
+  font-family: var(--font-display), sans-serif;
+}
+.flaps canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.board-btn[aria-pressed='true'] .flaps {
+  color: #ffdd85;
 }
 .board-section .section-title {
   margin-bottom: 1rem;
-}
-.flap {
-  position: relative;
-  flex: none;
-  border-radius: 0.25rem;
-  background: #071737;
-  width: var(--fw);
-  height: var(--fh);
-  perspective: 11.25rem;
-  color: #f5f2e8;
-  font:
-    800 calc(var(--fw) * 0.9)/var(--fh) var(--font-display),
-    sans-serif;
-  text-align: center;
-  transition: color 0.3s;
-}
-.board-btn[aria-pressed='true'] .flap {
-  color: #ffdd85;
-}
-.flap i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: calc(50% - 0.5px);
-  overflow: hidden;
-  font-style: normal;
-  backface-visibility: hidden;
-}
-.flap i:nth-child(odd) {
-  top: 0;
-  border-radius: 0.25rem 0.25rem 0 0;
-  background: linear-gradient(180deg, #24447e, #17336a);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transform-origin: 50% 100%;
-}
-.flap i:nth-child(even) {
-  bottom: 0;
-  line-height: 0;
-  border-radius: 0 0 0.25rem 0.25rem;
-  background: linear-gradient(180deg, #0f2857, #143064);
-  transform-origin: 50% 0;
-}
-.flap i:nth-child(n + 3) {
-  visibility: hidden;
-  z-index: 1;
 }
 .board-detail {
   margin-top: 0.75rem;
@@ -411,7 +373,7 @@
     --fw: 1.25rem;
     --fh: 1.875rem;
   }
-  .board-clock .flaps u {
+  .board-clock u {
     font-size: 1.0625rem;
   }
   .board-heads,

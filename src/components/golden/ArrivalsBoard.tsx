@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Wings } from '@/components/ui/Icons';
 import { Words } from '@/components/ui/Words';
-import { flapsFor, type Flap } from '@/motion/flaps';
+import { FlapRow } from '@/motion/flaps';
 
 const LINES = [
   {
@@ -63,33 +63,28 @@ const COLUMNS = [9, 13, 13];
 /** An airport board: pick your reason, and the letters fold over to the visa that fits. */
 export function ArrivalsBoard() {
   const section = useRef<HTMLElement>(null);
-  const lines = useRef<{ flaps: Flap[]; text: string }[]>([]);
+  const lines = useRef<FlapRow[][]>([]);
   const [now, setNow] = useState(0);
   const [auto, setAuto] = useState(true);
 
-  const roll = useCallback(
-    (k: number, wait = 0) => lines.current[k]?.flaps.forEach((flap, i) => flap.roll(lines.current[k].text[i], wait, i)),
-    [],
-  );
+  const roll = useCallback((k: number, wait = 0) => {
+    const { reason, visa, long } = LINES[k];
+    [reason, visa.toUpperCase(), long].forEach((word, i) => {
+      const place = COLUMNS.slice(0, i).reduce((sum, n) => sum + n, 0);
+      lines.current[k]?.[i].turn(word, wait, true, place);
+    });
+  }, []);
 
   useEffect(() => {
     const root = section.current!;
-    lines.current = Array.from(root.querySelectorAll('.board-btn')).map((row, k) => {
-      const { reason, visa, long } = LINES[k];
-      return {
-        flaps: Array.from(row.querySelectorAll<HTMLElement>('.flaps')).flatMap((box, i) => flapsFor(box, COLUMNS[i])),
-        text: [reason, visa.toUpperCase(), long].map((word, i) => word.padEnd(COLUMNS[i])).join(''),
-      };
-    });
+    lines.current = Array.from(root.querySelectorAll('.board-btn')).map((row) =>
+      Array.from(row.querySelectorAll<HTMLElement>('.flaps')).map((box, i) => new FlapRow(box, COLUMNS[i])),
+    );
 
-    const clockBox = root.querySelector<HTMLElement>('.board-clock .flaps')!;
-    const clock = flapsFor(clockBox, 4);
-    const colon = document.createElement('u');
-    colon.textContent = ':';
-    clockBox.children[1].after(colon);
+    const clock = Array.from(root.querySelectorAll<HTMLElement>('.board-clock .flaps')).map((box) => new FlapRow(box, 2));
     const tick = () => {
-      const time = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' }).replace(':', '');
-      clock.forEach((flap, i) => flap.value !== time[i] && flap.fold(time[i], 260));
+      const time = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' });
+      time.split(':').forEach((digits, i) => clock[i].turn(digits));
     };
     tick();
     const timer = setInterval(tick, 1000);
@@ -108,9 +103,13 @@ export function ArrivalsBoard() {
     return () => {
       clearInterval(timer);
       watch.disconnect();
+      [...lines.current, clock].flat().forEach((row) => row.stop());
       lines.current = [];
     };
   }, [roll]);
+
+  // the chosen line turns gold
+  useEffect(() => lines.current.flat().forEach((row) => row.redraw()), [now]);
 
   const show = (k: number, byItself: boolean) => {
     if (k !== now) roll(k);
@@ -131,6 +130,8 @@ export function ArrivalsBoard() {
             <span>Dubai arrivals</span>
             <span className="board-clock">
               <span>Dubai time</span>
+              <span className="flaps" aria-hidden />
+              <u aria-hidden>:</u>
               <span className="flaps" aria-hidden />
             </span>
           </div>
