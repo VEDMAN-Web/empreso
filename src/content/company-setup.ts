@@ -4,7 +4,7 @@ import type { ServiceContent } from './types';
 export const companySetup: ServiceContent = {
   title: 'Company Setup in Dubai: Mainland or Free Zone | Empreso',
   description:
-    'Company setup in Dubai, step by step. Compare mainland and free zone on ownership, tax and office, and see what decides the cost, time and papers.',
+    'Company setup in Dubai, also from India. Compare mainland and free zone on ownership and tax, and see what decides the cost, time and papers.',
   crumb: 'Company setup',
   heading: 'Company setup in Dubai',
   service: 'Company formation support',
@@ -81,6 +81,16 @@ export const companySetup: ServiceContent = {
   questionsTitle: 'Company setup questions',
   questions: [
     {
+      id: 'can-i-start-a-company-in-dubai-from-india',
+      q: 'Can I start a company in Dubai from India?',
+      a: "Yes, you can do much of it online before you fly. The UAE's Basher platform takes company applications online, and so do free zones. For a mainland company, foreign investors also need approval from the residency office, GDRFA, before the first approval. You fly in for the visa, medical test and fingerprints.",
+    },
+    {
+      id: 'how-often-do-i-renew-a-dubai-trade-licence',
+      q: 'How often do I renew a Dubai trade licence?',
+      a: 'Every year, in most cases. A Dubai trade licence is normally valid for one year, and some authorities also offer longer ones. Renew before the date on the licence, because late renewal brings fines. On the mainland, your office lease must be valid too.',
+    },
+    {
       id: 'can-a-foreigner-own-100-of-a-dubai-company',
       q: 'Can a foreigner own 100% of a Dubai company?',
       a: 'Yes, for most activities. UAE law lets foreign investors own all of a mainland company, and free zone companies can be fully foreign owned. Some fields are still restricted, such as security, telecoms, banking, insurance, commercial agencies and fishing. We check your exact activity before you pay for a name or a licence.',
@@ -104,11 +114,6 @@ export const companySetup: ServiceContent = {
       id: 'can-i-get-a-visa-through-my-company',
       q: 'Can I get a visa through my company?',
       a: 'Yes. Once you have the trade licence, the company gets an establishment card. After that, you can apply for visas for yourself, your staff and your family. If you put AED 2 million or more into the company, look at the Golden Visa as well.',
-    },
-    {
-      id: 'can-i-start-a-company-in-dubai-from-india',
-      q: 'Can I start a company in Dubai from India?',
-      a: "Yes, you can do much of it online before you fly. The UAE's Basher platform takes company applications online, and so do free zones. For a mainland company, foreign investors also need approval from the residency office, GDRFA, before the first approval. You fly in for the visa, medical test and fingerprints.",
     },
   ],
   start: { title: 'Open for business.', line: 'Tell us the idea. An advisor replies on WhatsApp with the licence and place that fit.' },

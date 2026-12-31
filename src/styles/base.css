@@ -607,11 +607,11 @@ a:hover {
 }
 .footer-plane {
   transform: translate(63.125rem, -2.375rem);
-  animation: ftp 10s linear both;
+  animation: ftp 10s linear infinite both;
 }
 .footer-wordmark {
   transform: translateX(58.125rem);
-  animation: fth 10s linear both;
+  animation: fth 10s linear infinite both;
 }
 .footer-legal {
   display: flex;
@@ -824,12 +824,8 @@ a:hover {
 .lead-email {
   grid-column: 1 / -1;
 }
-.lead-fields .field-error {
-  min-height: 1.75rem;
-}
-/* The empty line under each field is kept for an error, so nothing jumps. */
-.lead-fields {
-  margin-bottom: -1.25rem;
+.field-error:empty {
+  display: none;
 }
 .lead-trap {
   position: absolute;
@@ -874,9 +870,6 @@ a:hover {
   }
   .start:last-child > .start-cols {
     padding-bottom: 5rem;
-  }
-  .lead-fields {
-    row-gap: 0;
   }
   .site .header .btn-white {
     background: #fff;

@@ -3,7 +3,7 @@ import type { Question } from '@/lib/site';
 export const HOME_META = {
   title: 'Dubai Visa Consultants and Company Setup | Empreso',
   description:
-    'Dubai visa consultants for the Golden Visa, work and family visas, company setup and bank accounts. One advisor, from first call to Emirates ID.',
+    'Dubai visa consultants for the Golden Visa, work and family visas, company setup and bank accounts. In India or the UAE, one advisor to your Emirates ID.',
   share: {
     title: 'Settle in Dubai. We handle the paperwork.',
     description: 'Residence visas, family visas and company setup in Dubai, with one advisor from your first call to your Emirates ID.',
@@ -13,14 +13,14 @@ export const HOME_META = {
 // Two each on company setup, visas and bank accounts. Drafts until the client sends the final wording.
 export const HOME_QUESTIONS: Question[] = [
   {
-    id: 'foreign-ownership',
-    q: 'Can a foreigner own 100% of a Dubai company?',
-    a: 'Yes, for most activities. UAE law lets foreign investors own all of a mainland company, and free zone companies can be fully foreign owned. Some fields are still restricted, such as security, telecoms, banking and insurance. We check your exact activity before you pay for a name or a licence.',
+    id: 'company-from-india',
+    q: 'Can I open a company in Dubai from India?',
+    a: 'Yes. Many free zones let you apply, prove your identity and sign online, so you can get the licence before you fly. Indians can own 100% of the company in most activities. You travel to the UAE for your residence visa, medical test and fingerprints. Some banks also want to meet you in person.',
   },
   {
-    id: 'mainland-or-free-zone',
-    q: 'Can a free zone company sell on the mainland?',
-    a: 'Usually not directly. You can sell through a licensed mainland distributor, or open a mainland branch or company. Direct sales need the right mainland licence or approval. The best choice depends on your activity and your zone, so tell us who your customers are and we compare both for you.',
+    id: 'licence-renewal',
+    q: 'How often do I renew my Dubai company licence?',
+    a: 'Every year, in most cases. A Dubai trade licence is normally valid for one year, and some authorities also offer longer ones. Renew before the date on your licence, because late renewal brings fines. On the mainland, your office lease must be valid too. We remind you early and prepare the renewal with you.',
   },
   {
     id: 'golden-visa-length',
@@ -38,8 +38,8 @@ export const HOME_QUESTIONS: Question[] = [
     a: 'Banks usually ask for the trade licence, the company papers, and the passport, residence visa and Emirates ID of the owners. Many also want proof of address and recent bank statements. Each bank has its own list, so we prepare your file for the bank you choose. The bank makes the final decision.',
   },
   {
-    id: 'bank-account-non-resident',
-    q: 'Can I open a bank account in Dubai without living there?',
+    id: 'bank-account-from-india',
+    q: 'Can I open a bank account in Dubai from India?',
     a: 'Sometimes. A few banks open savings accounts for people who live abroad, with more checks and often a higher minimum balance. For a business account, most banks want at least one person on the account to have a UAE residence visa and Emirates ID. We tell you which option fits before you apply.',
   },
 ];

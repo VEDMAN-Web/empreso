@@ -3,11 +3,17 @@ import type { ServiceContent } from '@/content/types';
 import { CONTACT, SITE_URL, type Question } from './site';
 
 const ORG = { '@id': `${SITE_URL}/#empreso` };
-const AREA = 'Dubai, United Arab Emirates';
+// Served in Dubai, for people who live in the UAE or are moving from India.
+const AREA = [
+  { '@type': 'City', name: 'Dubai' },
+  { '@type': 'Country', name: 'United Arab Emirates' },
+  { '@type': 'Country', name: 'India' },
+];
 
 export const organization = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  // a local business needs a street address, so this waits for the office in site.ts
+  '@type': CONTACT.office ? 'ProfessionalService' : 'Organization',
   ...ORG,
   name: 'Empreso',
   legalName: 'Empreso LLC',
