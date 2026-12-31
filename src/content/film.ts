@@ -1,8 +1,8 @@
 export const FILM = {
   name: 'Settle in Dubai with Empreso',
   description:
-    'How Empreso takes you from the first call to your Emirates ID: Golden Visa, Green Visa, work visa, company setup and family visas.',
-  uploaded: '2026-12-24',
+    'How Empreso takes you from the first call to your Emirates ID: Golden Visa, Emirates ID, work visa, company setup and family visas.',
+  uploaded: '2026-12-31',
   seconds: 72.6,
   chapters: [
     { from: 0, name: 'The dream' },
@@ -18,7 +18,7 @@ export const FILM = {
     'Then the paperwork begins. Which visa? Which form? Which stamp? ' +
     'That is where Empreso steps in. One advisor, from your first call to your Emirates ID. ' +
     'Here to invest? The Golden Visa lets you stay for up to ten years. ' +
-    'Work for yourself? The Green Visa gives you five, with no employer needed. ' +
+    'New to Dubai? We arrange your Emirates ID, valid for up to two years. ' +
     'Got a job offer? We get your side of the papers right the first time. ' +
     'Opening a company? We compare mainland and free zone for you. ' +
     'And your family? We plan their visas together with yours. ' +

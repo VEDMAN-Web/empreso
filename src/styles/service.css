@@ -320,7 +320,7 @@
 }
 .other-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.125rem;
 }
 .site .other-grid a {
@@ -488,6 +488,10 @@
   .site .other-grid a {
     height: 14rem;
     border-radius: 1.125rem;
+  }
+  /* the third card fills its own row */
+  .site .other-grid a:last-child {
+    grid-column: 1 / -1;
   }
   .other-caption {
     left: 0.4375rem;

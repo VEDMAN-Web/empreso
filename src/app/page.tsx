@@ -20,7 +20,7 @@ const MENU = {
   nav: [
     { href: '#visas', name: 'Visas' },
     { href: '#steps', name: 'How it works' },
-    { href: '#company', name: 'Company setup' },
+    { href: '#company', name: 'Company Setup' },
     { href: '#questions', name: 'Questions' },
   ],
   more: [
@@ -39,6 +39,10 @@ export default function Home() {
     <Shell home={MENU} questions={HOME_QUESTIONS}>
       <JsonLd data={[website, filmVideo, faqPage(HOME_QUESTIONS)]} />
       <Flight />
+      <Start
+        title="Start your move today."
+        line="Tell us what you need. An advisor replies on WhatsApp with the next steps and the papers to collect."
+      />
       <Film />
       <VisaRow />
       <Passport />
@@ -46,10 +50,6 @@ export default function Home() {
       <Places />
       <Promises />
       <Faq title="Questions people ask first" questions={HOME_QUESTIONS} look="lines" />
-      <Start
-        title="Start your move today."
-        line="Tell us your plan. An advisor replies on WhatsApp with the visa that fits and the papers to collect."
-      />
     </Shell>
   );
 }

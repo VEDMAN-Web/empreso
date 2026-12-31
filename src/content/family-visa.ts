@@ -10,7 +10,7 @@ export const familyVisa: ServiceContent = {
   service: 'Family visa application support',
   lead: 'Bring your husband or wife and your children to live with you. We match their dates to yours.',
   action: 'Build my family list',
-  goal: 4,
+  goal: 'Family Visa',
   theme: { '--t1': '#FFECE3', '--t2': '#FFF3D3', '--t3': '#A3452F', '--g1': '#FFB59E', '--g2': '#FFDA85', '--ac': '#E0714F' },
   answer: {
     question: 'Who can you bring to Dubai?',
@@ -71,7 +71,7 @@ export const familyVisa: ServiceContent = {
       ['Son', 'Your own child', 'Under 25', 'Attested birth certificate'],
       ['Daughter', 'Your own child, unmarried', 'None', 'Attested birth certificate'],
       ['Child with special needs', 'Your own child', 'None', 'Birth certificate and medical report'],
-      ['Parent', 'Extra rules apply', 'None', 'Golden and Green holders can sponsor them'],
+      ['Parent', 'Extra rules apply', 'None', 'Golden Visa holders can sponsor them'],
     ],
     widths: [23, 26, 21, 30],
   },
@@ -90,7 +90,7 @@ export const familyVisa: ServiceContent = {
     {
       id: 'can-i-sponsor-my-parents-in-dubai',
       q: 'Can I sponsor my parents in Dubai?',
-      a: "Golden Visa holders can sponsor their parents. Green Visa holders can too, because they may bring first-degree relatives. For other residents, the main official rule names only a husband or wife and children. If you are on a work visa, send us your case and we will check it with Dubai's residency office first.",
+      a: "Golden Visa holders can sponsor their parents. For other residents, the main official rule names only a husband or wife and children. If you are on a work visa, send us your case and we will check it with Dubai's residency office first.",
     },
     {
       id: 'can-my-wife-work-on-a-family-visa',

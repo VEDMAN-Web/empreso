@@ -1,51 +1,21 @@
 'use client';
 
-import { Tick } from '@/components/ui/Icons';
-import { css } from '@/lib/css';
 import { useGoal } from '@/lib/goal';
+import type { Goal } from '@/lib/site';
 
-// what the passport shows for each choice, in the same order as GOALS
-const PLANS = [
-  {
-    goal: 'invest',
-    visa: 'Golden Visa',
-    who: 'My wife and two children',
-    papers: ['Passport copy', 'Recent photo', 'Proof for your category', 'Health insurance'],
-  },
-  {
-    goal: 'work for myself',
-    visa: 'Green Visa',
+// what the passport shows for each choice
+const PLANS: Record<Goal, { goal: string; service: string; card: string; who: string }> = {
+  'Golden Visa': { goal: 'invest', service: 'Golden Visa', card: 'Golden Visa', who: 'My wife and two children' },
+  'Emirates ID': { goal: 'get my Emirates ID', service: 'Emirates ID', card: 'Residence Visa', who: 'Only me for now' },
+  'Company Setup': { goal: 'start a company', service: 'Company Setup', card: 'Residence Visa', who: 'My business partner' },
+  'Bank Account Opening in Dubai': {
+    goal: 'open a bank account',
+    service: 'Bank account opening',
+    card: 'Residence Visa',
     who: 'Only me for now',
-    papers: ['Passport copy', 'Freelance permit or contract', 'Degree certificate', 'Proof of income'],
   },
-  {
-    goal: 'take a job',
-    visa: 'Work visa',
-    who: 'My husband will join later',
-    papers: ['Passport copy', 'Recent photo', 'Job offer', 'Attested degree, if your role needs it'],
-  },
-  {
-    goal: 'start a company',
-    visa: 'Company setup',
-    who: 'My business partner',
-    papers: ['Passport copy', 'Three name choices', 'What the business will do', 'List of partners'],
-  },
-  {
-    goal: 'bring my family',
-    visa: 'Family visa',
-    who: 'My wife and our daughter',
-    papers: ['Your Emirates ID and visa', 'Their passports', 'Attested marriage certificate', 'Attested birth certificates'],
-  },
-];
+  'Work Visa': { goal: 'take a job', service: 'Work Visa', card: 'Work Visa', who: 'My husband will join later' },
+  'Family Visa': { goal: 'bring my family', service: 'Family Visa', card: 'Family Visa', who: 'My wife and our daughter' },
+};
 
-export const GoalText = ({ part }: { part: 'goal' | 'visa' | 'who' }) => PLANS[useGoal()][part];
-
-export function GoalPapers() {
-  const { visa, papers } = PLANS[useGoal()];
-  return papers.map((name, k) => (
-    <div key={`${visa} ${name}`} className="page-row" style={css({ '--d': `${0.1 + k * 0.25}s` })}>
-      <Tick />
-      {name}
-    </div>
-  ));
-}
+export const GoalText = ({ part }: { part: 'goal' | 'service' | 'card' | 'who' }) => PLANS[useGoal()][part];

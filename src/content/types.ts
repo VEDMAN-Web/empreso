@@ -1,4 +1,4 @@
-import type { Question } from '@/lib/site';
+import type { Goal, Question } from '@/lib/site';
 
 /** Everything written on a service page. Each page has one file with this shape. */
 export type ServiceContent = {
@@ -12,7 +12,7 @@ export type ServiceContent = {
   /** Text on the first gold button. */
   action: string;
   /** Which choice is picked in the form when the page opens. */
-  goal: number;
+  goal: Goal;
   theme: Record<string, string>;
   dark?: boolean;
   answer: { question: string; text: string; facts?: string[][]; sources: { name: string; href: string }[]; also?: string };

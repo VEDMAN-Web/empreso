@@ -5,6 +5,7 @@ const DAY = 86_400;
 const config: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  redirects: async () => [{ source: '/green-visa', destination: '/', permanent: false }],
   headers: async () => [
     {
       source: '/:path*',

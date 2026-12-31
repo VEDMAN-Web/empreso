@@ -1,5 +1,5 @@
-// The homepage opening: the word DUBAI between the sky and the city, a gold plane that brings
-// day, evening and night, then four stops as you scroll. Only what changes is drawn, so it stays smooth.
+// The first screen: a gold plane crosses the city, and night falls as you scroll through four chapters.
+// Only what changes is drawn, so it stays smooth.
 import { setTone } from '../header-tone';
 import { calm, clamp, mouse, onFrame, part, parts, rem, smooth } from '../ticker';
 
@@ -7,13 +7,10 @@ import { calm, clamp, mouse, onFrame, part, parts, rem, smooth } from '../ticker
 const CHAPTERS = [1 / 3, 2 / 3, 1, 4 / 3];
 const FIRST_PASS = 1.7;
 const LAP = 7.6;
-const MOODS = ['day', 'evening', 'night'];
 
 export default function flight(hero: HTMLElement) {
   const still = calm();
   const stage = hero.firstElementChild as HTMLElement;
-  const skies = MOODS.map((mood) => part(hero, `[data-sky=${mood}]`));
-  const cities = MOODS.map((mood) => part(hero, `[data-city=${mood}]`));
   const depths = parts(hero, '[data-depth]').map((el) => ({ el, depth: Number(el.dataset.depth) }));
   const deep = part(hero, '.deep-night');
   const word = part(hero, '.dubai-word');
@@ -61,17 +58,10 @@ export default function flight(hero: HTMLElement) {
   const start = performance.now();
   let progress = 0;
 
-  /** The three moods follow each other as the plane leaves on the right. Two pictures at most are visible. */
-  const mood = (age: number) => {
-    if (still) return 1;
-    const a = age - FIRST_PASS;
-    return a < 0 ? 0 : (Math.floor(a / LAP) + smooth((a % LAP) / 5.2, 0.95, 1.4)) % 3;
-  };
-
   const stop = onFrame(hero, (time) => {
     const box = hero.getBoundingClientRect();
     const raw = clamp(-box.top / Math.max(1, box.height - vh));
-    progress = still ? 0 : Math.abs(raw - progress) < 0.0004 ? raw : progress + (raw - progress) * 0.2;
+    progress = still ? 0 : Math.abs(raw - progress) < 0.0004 ? raw : progress + (raw - progress) * 0.28;
     const p = (progress * CHAPTERS.length) / 3;
     const age = (time - start) / 1000;
     const arrive = still ? 1 : 1 - Math.pow(1 - clamp((age - 0.15) / 2.2), 4);
@@ -84,20 +74,9 @@ export default function flight(hero: HTMLElement) {
       move(el, `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${scale.toFixed(4)})`);
     });
 
-    const m = mood(age);
-    MOODS.forEach((_, k) => {
-      // the next picture fades in over the one before it
-      const now = Math.floor(m);
-      const share = night >= 1 ? 0 : k === now ? 1 : k === (now + 1) % 3 ? m - now : 0;
-      skies[k].style.zIndex = cities[k].style.zIndex = k === now ? '0' : '1';
-      fade(skies[k], share);
-      fade(cities[k], share);
-    });
+    depths.forEach(({ el }) => el !== deep && fade(el, night >= 1 ? 0 : 1));
     fade(deep, night);
-    const dark = m > 1.5 && m < 2.6;
-    const tone = dark || night > 0.4 ? '1' : '0';
-    if (hero.dataset.nt !== tone) hero.dataset.nt = tone;
-    setTone(box.bottom < unit * 5 ? null : p > 0.08 ? 'flying' : dark ? 'night' : 'day');
+    setTone(box.bottom < unit * 5 ? null : p > 0.08 ? 'flying' : 'day');
 
     // the word stands behind the skyline, then lifts away
     const out = smooth(p, 0.04, 0.2);
@@ -131,13 +110,14 @@ export default function flight(hero: HTMLElement) {
     chapters.forEach(({ el, object, text }, k) => {
       const q = (p - CHAPTERS[k]) / 0.19;
       const near = !still && q > -1 && q < 1;
-      const come = smooth(q, -1, -0.12);
-      const gone = smooth(q, 0.12, 1);
+      // each chapter stays put for most of its scroll, so you can stop anywhere and still read it
+      const come = smooth(q, -0.92, -0.5);
+      const gone = smooth(q, 0.6, 0.92);
       fade(el, near ? Math.min(1, come * 1.2) * (1 - gone) : 0);
       if (!near) return;
       if (k === 3) {
         facts.forEach(({ el: fact, number }) => {
-          const value = String(Math.round(number * smooth(q, -0.9, -0.1)));
+          const value = String(Math.round(number * smooth(q, -0.92, -0.35)));
           if (fact.textContent !== value) fact.textContent = value;
         });
         move(object, `translate3d(0,${((1 - come) * 60 - gone * 50).toFixed(1)}px,0)`);

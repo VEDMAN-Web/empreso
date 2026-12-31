@@ -6,7 +6,6 @@ import { SERVICES, type ServiceHref } from '@/lib/site';
 
 const CARDS: Record<ServiceHref, { photo: Photo; alt: string; text: string }> = {
   '/golden-visa': { photo: 'marina-dusk', alt: 'Dubai Marina at dusk', text: 'Stay up to 10 years.' },
-  '/green-visa': { photo: 'freelancer', alt: 'Freelancer smiling at his laptop', text: 'Sponsor yourself.' },
   '/work-visa': { photo: 'signing-papers', alt: 'Signing a job offer', text: 'Your employer pays.' },
   '/family-visa': { photo: 'couple-with-son', alt: 'Couple in a park holding their young son', text: 'Live here together.' },
   '/company-setup': { photo: 'company-plan', alt: 'Advisor going through a company plan with a client', text: 'Mainland or free zone.' },

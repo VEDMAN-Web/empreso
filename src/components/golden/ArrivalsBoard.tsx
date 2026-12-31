@@ -18,16 +18,6 @@ const LINES = [
     action: 'See which route fits me',
   },
   {
-    say: 'I work for myself',
-    reason: 'FREELANCE',
-    long: '5 YEARS',
-    visa: 'Green Visa',
-    term: '5 years',
-    about: 'You sponsor yourself, so your stay is not tied to one client.',
-    href: '/green-visa',
-    action: 'Read the Green Visa guide',
-  },
-  {
     say: 'I have a job offer',
     reason: 'JOB OFFER',
     long: '2 YEARS',

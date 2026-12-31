@@ -10,7 +10,7 @@ export const goldenVisa: ServiceContent = {
   service: 'Golden Visa application support',
   lead: 'Live, work and study in Dubai for 5 or 10 years, with no employer and no sponsor needed.',
   action: 'Check my route',
-  goal: 0,
+  goal: 'Golden Visa',
   theme: { '--t1': '#FFF3D6', '--t2': '#FBE3E0', '--t3': '#7A4F0A', '--g1': '#FFD27A', '--g2': '#FFB9A6', '--ac': '#D49C34' },
   answer: {
     question: 'What is the UAE Golden Visa?',
@@ -69,22 +69,17 @@ export const goldenVisa: ServiceContent = {
     ],
   },
   compare: {
-    title: 'Golden, Green or work visa?',
-    lead: 'The three main ways to live in Dubai, side by side.',
-    columns: ['', 'Golden Visa', 'Green Visa', 'Work visa'],
+    title: 'Golden Visa or work visa?',
+    lead: 'Two main ways to live in Dubai, side by side.',
+    columns: ['', 'Golden Visa', 'Work visa'],
     rows: [
-      ['How long', '5 or 10 years', '5 years', '2 years'],
-      ['Who sponsors you', 'Yourself', 'Yourself', 'Your employer'],
-      [
-        'Made for',
-        'Investors, founders, specialists, top students',
-        'Skilled staff, freelancers, business partners',
-        'Anyone with a job offer',
-      ],
-      ['Family', 'Husband or wife, children and parents', 'Husband or wife, children and parents', 'Yes, if you earn enough'],
-      ['Long trips abroad', 'More than 6 months is allowed', 'More than 6 months is allowed', 'Usually up to 6 months'],
+      ['How long', '5 or 10 years', '2 years'],
+      ['Who sponsors you', 'Yourself', 'Your employer'],
+      ['Made for', 'Investors, founders, specialists, top students', 'Anyone with a job offer'],
+      ['Family', 'Husband or wife, children and parents', 'Yes, if you earn enough'],
+      ['Long trips abroad', 'More than 6 months is allowed', 'Usually up to 6 months'],
     ],
-    widths: [22, 28, 26, 24],
+    widths: [24, 40, 36],
   },
   questionsTitle: 'Golden Visa questions',
   questions: [
@@ -111,7 +106,7 @@ export const goldenVisa: ServiceContent = {
     {
       id: 'can-i-live-outside-the-uae-for-a-while',
       q: 'Can I live outside the UAE for a while?',
-      a: 'Yes. Most residence visas end if you stay outside the UAE for more than 180 days in a row. Golden Visa holders are exempt and can come back at any time while the visa is valid. Green Visa holders are exempt as well. A standard work visa keeps the 180-day limit, with a few exceptions.',
+      a: 'Yes. Most residence visas end if you stay outside the UAE for more than 180 days in a row. Golden Visa holders are exempt and can come back at any time while the visa is valid. A standard work visa keeps the 180-day limit, with a few exceptions.',
     },
     {
       id: 'can-i-start-my-application-from-outside-the-ua',

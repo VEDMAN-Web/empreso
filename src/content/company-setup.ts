@@ -10,7 +10,7 @@ export const companySetup: ServiceContent = {
   service: 'Company formation support',
   lead: 'Pick the right place, get the licence, then add visas for you and your team. One advisor does it with you.',
   action: 'Find my best option',
-  goal: 3,
+  goal: 'Company Setup',
   theme: { '--t1': '#E4EFFC', '--t2': '#FFF1D2', '--t3': '#0A2B5E', '--g1': '#93C8FF', '--g2': '#FFDC8F', '--ac': '#2F6FE0' },
   answer: {
     question: 'How do you set up a company in Dubai?',
@@ -103,7 +103,7 @@ export const companySetup: ServiceContent = {
     {
       id: 'can-i-get-a-visa-through-my-company',
       q: 'Can I get a visa through my company?',
-      a: 'Yes. Once you have the trade licence, the company gets an establishment card. After that, you can apply for visas for yourself, your staff and your family. Business partners can also look at the five-year Green Visa. If you put AED 2 million or more into the company, look at the Golden Visa as well.',
+      a: 'Yes. Once you have the trade licence, the company gets an establishment card. After that, you can apply for visas for yourself, your staff and your family. If you put AED 2 million or more into the company, look at the Golden Visa as well.',
     },
     {
       id: 'can-i-start-a-company-in-dubai-from-india',

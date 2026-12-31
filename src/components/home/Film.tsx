@@ -9,10 +9,7 @@ export function Film() {
   const ends = [...chapters.slice(1).map(({ from }) => from), seconds];
   return (
     <Scene name="film" className="film" id="film" aria-label="Film about moving to Dubai">
-      <div className="film-glow" aria-hidden>
-        <i></i>
-        <i></i>
-      </div>
+      <div className="film-glow" aria-hidden></div>
       <div className="wrap">
         <div className="film-head">
           <Words as="h2">See your move before you make it</Words>
@@ -20,12 +17,12 @@ export function Film() {
         </div>
         <div className="film-player">
           <video playsInline preload="none" width={1920} height={1080} aria-label={FILM.name} aria-describedby="film-words">
-            <source src="/film/empreso-phone.mp4" type="video/mp4" media="(max-width: 820px)" />
-            <source src="/film/empreso.mp4" type="video/mp4" />
+            <source src="/film/empreso-phone-2.mp4" type="video/mp4" media="(max-width: 820px)" />
+            <source src="/film/empreso-2.mp4" type="video/mp4" />
           </video>
           <Img
             className="film-poster"
-            name="film-poster"
+            name="film-cover"
             alt="Illustration of a man in Dubai next to a ten-year Golden Visa card"
             draggable={false}
             sizes="(max-width: 820px) 100vw, 1100px"

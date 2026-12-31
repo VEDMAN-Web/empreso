@@ -1,27 +1,21 @@
 import { ArrowRight, Plane, Guilloche } from '@/components/ui/Icons';
 import { Scene } from '@/components/ui/Scene';
-import { css } from '@/lib/css';
 import { Skyline } from './Skyline';
 
-// where the flight likes to rest: one stop for each chapter
-const STOPS = [1 / 4, 2 / 4, 3 / 4, 1];
-const MOODS = ['day', 'evening', 'night'];
-const FACTS = [
+const FACTS: { number: number; before?: string; after: string; text: string }[] = [
   { number: 10, after: ' years', text: 'Longest Golden Visa' },
-  { number: 5, after: ' years', text: 'Green Visa, no employer needed' },
+  { number: 2, after: ' years', before: 'Up to', text: 'Emirates ID with a standard visa' },
   { number: 100, after: '%', text: 'Foreign ownership in free zones' },
   { number: 0, after: '%', text: 'Income tax on your salary' },
 ];
 
 export function Flight() {
   return (
-    <Scene name="flight" className="flight" id="top" data-nt="0">
+    <Scene name="flight" className="flight" id="top">
       <div className="flight-stage">
-        {MOODS.map((mood) => (
-          <div key={mood} className="city-layer" data-sky={mood} data-depth="0.35">
-            <Skyline name={`sky-${mood}`} first={mood !== 'evening'} />
-          </div>
-        ))}
+        <div className="city-layer" data-depth="0.35">
+          <Skyline name="sky-day" first />
+        </div>
         <div className="dubai-word" aria-hidden>
           <span className="letter">D</span>
           <span className="letter">U</span>
@@ -33,11 +27,9 @@ export function Flight() {
           <i />
           <Plane />
         </div>
-        {MOODS.map((mood) => (
-          <div key={mood} className="city-layer" data-city={mood} data-depth="1">
-            <Skyline name={`city-${mood}`} first={mood !== 'evening'} />
-          </div>
-        ))}
+        <div className="city-layer" data-depth="1">
+          <Skyline name="city-day" first />
+        </div>
         <div className="city-layer deep-night" data-depth="0.7">
           <Skyline name="chapters" />
         </div>
@@ -51,15 +43,10 @@ export function Flight() {
           <div className="wrap hero-bottom">
             <div className="hero-bar">
               <p>
-                <b
-                  className="mobile-only"
-                  style={{ font: '800 1.5rem/1.1 var(--font-display), sans-serif', letterSpacing: '-.03em', marginBottom: '0.5rem' }}
-                >
-                  We handle the paperwork.
-                </b>
+                <b className="mobile-only hero-promise">We handle the paperwork.</b>
                 <strong>One advisor, from your first call to your Emirates ID.</strong>{' '}
                 <span className="hero-services">
-                  <span>Residence visas</span> <span>Family visas</span> <span>Company setup</span>
+                  <span>Company Setup</span> <span>Golden Visa</span> <span>Residence Visa</span> <span>Family Visa</span>
                 </span>
               </p>
               <div className="hero-btns">
@@ -106,7 +93,7 @@ export function Flight() {
             </div>
             <div className="chapter-text">
               <h2>Stay for up to ten years</h2>
-              <p>Golden Visa or Green Visa, without tying your life to one employer.</p>
+              <p>With a Golden Visa, you sponsor yourself. No employer needed.</p>
             </div>
           </div>
           <div className="chapter reverse">
@@ -219,16 +206,17 @@ export function Flight() {
               </div>
             </div>
             <div className="chapter-text">
-              <h2>Bring your family with you</h2>
-              <p>Husband or wife and children, on visas matched to yours.</p>
+              <h2>Family Visa, sponsored by you</h2>
+              <p>For your husband or wife, sons under 25 and unmarried daughters.</p>
             </div>
           </div>
           <div className="chapter chapter-facts">
             <h2>UAE residence in numbers</h2>
             <div className="facts">
-              {FACTS.map(({ number, after, text }) => (
+              {FACTS.map(({ number, before, after, text }) => (
                 <div key={text}>
                   <b>
+                    {before && <small>{before} </small>}
                     <span data-fact={number}>{number}</span>
                     {after}
                   </b>
@@ -240,9 +228,7 @@ export function Flight() {
         </div>
       </div>
       <i className="flight-top" />
-      {STOPS.map((at, k) => (
-        <i key={at} className="stop" id={k ? undefined : 'first-chapter'} style={css({ '--at': at })} />
-      ))}
+      <i className="flight-first" id="first-chapter" />
     </Scene>
   );
 }

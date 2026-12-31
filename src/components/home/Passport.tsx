@@ -1,11 +1,10 @@
 import { Scene } from '@/components/ui/Scene';
-import { GoalPapers, GoalText } from './GoalText';
+import { GoalText } from './GoalText';
 import { Tick, Guilloche } from '@/components/ui/Icons';
 import { Words } from '@/components/ui/Words';
 import { css } from '@/lib/css';
 
-// one stop for each page of the passport
-const STOPS = [0, 1 / 3, 2 / 3, 1];
+const PAPERS = ['Passport copy, valid for at least 6 months', 'Recent passport-size photo, white background'];
 
 export function Passport() {
   return (
@@ -23,7 +22,7 @@ export function Passport() {
               </li>
               <li data-step="1">
                 <b>Get your checklist</b>
-                <span>The papers, and our fee in writing.</span>
+                <span>A passport copy and a recent photo.</span>
               </li>
               <li data-step="2">
                 <b>We check your file</b>
@@ -61,7 +60,7 @@ export function Passport() {
                   <i></i>
                   <strong>Your name here</strong>
                   <span>
-                    <GoalText part="visa" />
+                    <GoalText part="card" />
                   </span>
                 </div>
                 <svg className="stamp" aria-hidden viewBox="0 0 200 140" fill="none" stroke="#A66F14" strokeWidth="4">
@@ -193,7 +192,12 @@ export function Passport() {
                 <div className="page-front page" data-page="1">
                   <Guilloche />
                   <h3>Papers to bring</h3>
-                  <GoalPapers />
+                  {PAPERS.map((name, k) => (
+                    <div key={name} className="page-row paper-row" style={css({ '--d': `${0.1 + k * 0.35}s` })}>
+                      <Tick />
+                      <span>{name}</span>
+                    </div>
+                  ))}
                   <svg className="stamp" aria-hidden viewBox="0 0 200 140" fill="none" stroke="#0F7A54" strokeWidth="4">
                     <rect x="6" y="22" width="188" height="96" rx="12"></rect>
                     <rect x="13" y="29" width="174" height="82" rx="7" strokeWidth="1.5"></rect>
@@ -254,9 +258,9 @@ export function Passport() {
                     </b>
                   </div>
                   <div className="page-row page-pair" style={css({ '--d': '.6s' })}>
-                    <span>The visa that fits</span>
+                    <span>The service that fits</span>
                     <b>
-                      <GoalText part="visa" />
+                      <GoalText part="service" />
                     </b>
                   </div>
                   <svg className="stamp" aria-hidden viewBox="0 0 200 140" fill="none" stroke="#1C4A93" strokeWidth="4">
@@ -349,9 +353,7 @@ export function Passport() {
           </div>
         </div>
       </div>
-      {STOPS.map((at, k) => (
-        <i key={at} className="stop" id={k === 1 ? 'checklist' : undefined} style={css({ '--at': at })} />
-      ))}
+      <i className="checklist-mark" id="checklist" />
     </Scene>
   );
 }

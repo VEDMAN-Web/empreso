@@ -3,6 +3,8 @@ import { MongoClient, type ObjectId } from 'mongodb';
 export type Lead = {
   name: string;
   phone: string;
+  /** Missing on leads from before the form asked for it. */
+  email?: string;
   goal: string;
   /** The page the form was sent from. */
   page: string;

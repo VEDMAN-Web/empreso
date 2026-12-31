@@ -36,7 +36,7 @@ export function Shell({ children, current, theme, dark, home, questions }: Props
       <Header items={home?.nav ?? [...SERVICES]} current={current} home={!!home} dark={dark} />
       <main id="content">{children}</main>
       <Footer more={more} extraVisa={home?.extraVisa} questions={questions} />
-      <Motion tilted={!!home} />
+      <Motion />
     </div>
   );
 }

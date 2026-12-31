@@ -3,8 +3,9 @@ import { ArrowRight, Tick } from '@/components/ui/Icons';
 import { Img } from '@/components/ui/Img';
 import { Scene } from '@/components/ui/Scene';
 import { Words } from '@/components/ui/Words';
+import { css } from '@/lib/css';
 
-const DOTS = ['Golden Visa', 'Green Visa', 'Work visa', 'Company setup', 'Family visa', 'After you land'];
+const DOTS = ['Company Setup', 'Golden Visa', 'Work Visa', 'Family Visa', 'After you land'];
 const YEARS = Array.from({ length: 10 }, (_, i) => i);
 
 export function VisaRow() {
@@ -13,7 +14,7 @@ export function VisaRow() {
       <div className="wrap">
         <div className="section-head" data-reveal="1">
           <Words as="h2">Pick your way in</Words>
-          <p className="section-lead">UAE Golden, Green, work and family visas, plus company setup and help after you land.</p>
+          <p className="section-lead">Company setup, Golden, work and family visas, and help after you land.</p>
         </div>
         <Scene
           name="carousel"
@@ -26,10 +27,84 @@ export function VisaRow() {
         >
           <span className="visa-glow" aria-hidden></span>
           <div className="visa-track">
+            <article className="visa-card" id="company-setup">
+              <div
+                className="visa-scene"
+                data-tilt="1"
+                style={css({ background: 'linear-gradient(120deg, #D6E8FB, #E6E3FD)', '--mid': '#DEE6FC' })}
+              >
+                <Img name="downtown-dubai" alt="Downtown Dubai from the air" sizes="(max-width: 820px) 200px, 230px" />
+                <span className="visa-fade" aria-hidden></span>
+                <div
+                  className="abs"
+                  aria-hidden
+                  style={{ left: '1.125rem', bottom: '1.125rem', display: 'grid', gap: '0.5rem', fontSize: '0.9375rem', fontWeight: 700 }}
+                >
+                  <div className="paper-chip" style={{ padding: '0.625rem 0.875rem', width: '12.875rem' }}>
+                    <div style={{ color: '#5A6080', fontWeight: 600 }}>Company name</div>
+                    <div style={{ display: 'flex', alignItems: 'center', height: '1.5625rem', fontSize: '1.125rem' }}>
+                      <span
+                        className="typed"
+                        style={{
+                          fontFamily: 'ui-monospace, monospace',
+                          display: 'block',
+                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
+                          width: '9.6ch',
+                          fontSize: '1rem',
+                        }}
+                      >
+                        Your name
+                      </span>
+                      <span style={{ width: 2, height: '1.1875rem', background: '#C4902F' }}></span>
+                    </div>
+                  </div>
+                  <div
+                    className="paper-chip pop-in"
+                    style={{
+                      padding: '0.625rem 0.875rem',
+                      display: 'flex',
+                      gap: '0.5625rem',
+                      alignItems: 'center',
+                      justifySelf: 'start',
+                      animationDelay: '1.8s',
+                    }}
+                  >
+                    <Tick />
+                    Name is free
+                  </div>
+                </div>
+              </div>
+              <h3>
+                <Link href="/company-setup" style={{ color: 'inherit', textDecoration: 'none' }}>
+                  Company Setup
+                </Link>
+              </h3>
+              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
+                Pick the right licence and place, then add visas for you and your team.
+              </p>
+              <a
+                className="text-link"
+                href="#checklist"
+                data-goal="Company Setup"
+                style={{ textDecoration: 'none', marginRight: '1.25rem' }}
+              >
+                See its papers
+                <ArrowRight size={17} color="#0A2B5E" />
+              </a>
+              <Link className="text-link" href="/company-setup" aria-label="Full guide: Company Setup" style={{ textDecoration: 'none' }}>
+                Full guide
+                <ArrowRight size={17} color="#0A2B5E" />
+              </Link>
+            </article>
             <article className="visa-card" id="golden-visa">
-              <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #FFE9CF, #FFD9D2)' }}>
+              <div
+                className="visa-scene"
+                data-tilt="1"
+                style={css({ background: 'linear-gradient(120deg, #FFE9CF, #FFD9D2)', '--mid': '#FFE1D1' })}
+              >
                 <Img name="golden-dining-room" alt="Dining room in a modern Dubai style home" sizes="(max-width: 820px) 200px, 230px" />
-                <span className="glare" aria-hidden></span>
+                <span className="visa-fade" aria-hidden></span>
                 <div
                   className="abs paper-chip"
                   aria-hidden
@@ -54,75 +129,23 @@ export function VisaRow() {
               <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 For investors, founders and top talent. Live here for 5 or 10 years without a sponsor.
               </p>
-              <a className="text-link" href="#checklist" data-goal="0" style={{ textDecoration: 'none' }}>
+              <a className="text-link" href="#checklist" data-goal="Golden Visa" style={{ textDecoration: 'none', marginRight: '1.25rem' }}>
                 See its papers
                 <ArrowRight size={17} color="#0A2B5E" />
               </a>
-              <Link
-                className="text-link"
-                href="/golden-visa"
-                aria-label="Full guide: Golden Visa"
-                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
-              >
-                Full guide
-                <ArrowRight size={17} color="#0A2B5E" />
-              </Link>
-            </article>
-            <article className="visa-card" id="green-visa">
-              <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #D8F1E6, #E3F0FA)' }}>
-                <Img
-                  name="green-desk"
-                  alt="Freelancer at work beside a computer"
-                  sizes="(max-width: 820px) 200px, 230px"
-                  style={{ objectPosition: '50% 30%' }}
-                />
-                <span className="glare" aria-hidden></span>
-                <div
-                  className="abs"
-                  aria-hidden
-                  style={{ left: '1.125rem', bottom: '1.125rem', display: 'grid', gap: '0.5rem', fontWeight: 700, fontSize: '0.9375rem' }}
-                >
-                  <div
-                    className="paper-chip pop-in"
-                    style={{ padding: '0.625rem 0.875rem', color: '#6A6F8C', textDecoration: 'line-through', justifySelf: 'start' }}
-                  >
-                    Sponsor: employer
-                  </div>
-                  <div
-                    className="paper-chip pop-in"
-                    style={{ padding: '0.625rem 0.875rem', display: 'flex', gap: '0.5625rem', alignItems: 'center', animationDelay: '.7s' }}
-                  >
-                    <Tick />
-                    Sponsor: yourself
-                  </div>
-                </div>
-              </div>
-              <h3>
-                <Link href="/green-visa" style={{ color: 'inherit', textDecoration: 'none' }}>
-                  Green Visa
-                </Link>
-              </h3>
-              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
-                For freelancers and skilled people. Five years, and your stay is not tied to one job.
-              </p>
-              <a className="text-link" href="#checklist" data-goal="1" style={{ textDecoration: 'none' }}>
-                See its papers
-                <ArrowRight size={17} color="#0A2B5E" />
-              </a>
-              <Link
-                className="text-link"
-                href="/green-visa"
-                aria-label="Full guide: Green Visa"
-                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
-              >
+              <Link className="text-link" href="/golden-visa" aria-label="Full guide: Golden Visa" style={{ textDecoration: 'none' }}>
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
               </Link>
             </article>
             <article className="visa-card" id="work-visa">
-              <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #E2E0FC, #F6E0F0)' }}>
+              <div
+                className="visa-scene"
+                data-tilt="1"
+                style={css({ background: 'linear-gradient(120deg, #E2E0FC, #F6E0F0)', '--mid': '#ECE0F6' })}
+              >
                 <Img name="job-offer-signing" alt="Person signing a job offer" sizes="(max-width: 820px) 200px, 230px" />
-                <span className="glare" aria-hidden></span>
+                <span className="visa-fade" aria-hidden></span>
                 <div
                   className="abs paper-chip"
                   aria-hidden
@@ -143,7 +166,7 @@ export function VisaRow() {
                     <path
                       pathLength="1"
                       d="M8 32C18 8 30 4 27 20s-14 22-8 17 20-26 26-20-8 20 0 17 14-14 20-12-3 13 5 10 12-20 20-20-6 22 4 18 18-13 26-11 18 3 42-9"
-                      style={{ strokeDasharray: 1, animation: 'dw 8s infinite' }}
+                      className="sign-line"
                     ></path>
                     <path d="M8 43h164" stroke="#C9CCE0" strokeWidth="1.5"></path>
                   </svg>
@@ -156,7 +179,7 @@ export function VisaRow() {
                       fontWeight: 700,
                       fontSize: '0.9375rem',
                       marginTop: '0.4375rem',
-                      animationDelay: '2.9s',
+                      animationDelay: '1.9s',
                     }}
                   >
                     <Tick />
@@ -166,101 +189,34 @@ export function VisaRow() {
               </div>
               <h3>
                 <Link href="/work-visa" style={{ color: 'inherit', textDecoration: 'none' }}>
-                  Work visa
+                  Work Visa
                 </Link>
               </h3>
               <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 Your employer sponsors you. We get your side of the papers right the first time.
               </p>
-              <a className="text-link" href="#checklist" data-goal="2" style={{ textDecoration: 'none' }}>
+              <a className="text-link" href="#checklist" data-goal="Work Visa" style={{ textDecoration: 'none', marginRight: '1.25rem' }}>
                 See its papers
                 <ArrowRight size={17} color="#0A2B5E" />
               </a>
-              <Link
-                className="text-link"
-                href="/work-visa"
-                aria-label="Full guide: Work visa"
-                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
-              >
-                Full guide
-                <ArrowRight size={17} color="#0A2B5E" />
-              </Link>
-            </article>
-            <article className="visa-card" id="company-setup">
-              <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #D6E8FB, #E6E3FD)' }}>
-                <Img name="downtown-dubai" alt="Downtown Dubai from the air" sizes="(max-width: 820px) 200px, 230px" />
-                <span className="glare" aria-hidden></span>
-                <div
-                  className="abs"
-                  aria-hidden
-                  style={{ left: '1.125rem', bottom: '1.125rem', display: 'grid', gap: '0.5rem', fontSize: '0.9375rem', fontWeight: 700 }}
-                >
-                  <div className="paper-chip" style={{ padding: '0.625rem 0.875rem', width: '12.875rem' }}>
-                    <div style={{ color: '#5A6080', fontWeight: 600 }}>Company name</div>
-                    <div style={{ display: 'flex', alignItems: 'center', height: '1.5625rem', fontSize: '1.125rem' }}>
-                      <span
-                        style={{
-                          fontFamily: 'ui-monospace, monospace',
-                          display: 'block',
-                          overflow: 'hidden',
-                          whiteSpace: 'nowrap',
-                          width: '9.6ch',
-                          fontSize: '1rem',
-                          animation: 'ty 8s infinite steps(24)',
-                        }}
-                      >
-                        Your name
-                      </span>
-                      <span style={{ width: 2, height: '1.1875rem', background: '#C4902F' }}></span>
-                    </div>
-                  </div>
-                  <div
-                    className="paper-chip pop-in"
-                    style={{
-                      padding: '0.625rem 0.875rem',
-                      display: 'flex',
-                      gap: '0.5625rem',
-                      alignItems: 'center',
-                      justifySelf: 'start',
-                      animationDelay: '2.4s',
-                    }}
-                  >
-                    <Tick />
-                    Name is free
-                  </div>
-                </div>
-              </div>
-              <h3>
-                <Link href="/company-setup" style={{ color: 'inherit', textDecoration: 'none' }}>
-                  Company setup
-                </Link>
-              </h3>
-              <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
-                Pick the right licence and place, then add visas for you and your team.
-              </p>
-              <a className="text-link" href="#checklist" data-goal="3" style={{ textDecoration: 'none' }}>
-                See its papers
-                <ArrowRight size={17} color="#0A2B5E" />
-              </a>
-              <Link
-                className="text-link"
-                href="/company-setup"
-                aria-label="Full guide: Company setup"
-                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
-              >
+              <Link className="text-link" href="/work-visa" aria-label="Full guide: Work Visa" style={{ textDecoration: 'none' }}>
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
               </Link>
             </article>
             <article className="visa-card" id="family-visa">
-              <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #FFE0E4, #FFEFD6)' }}>
+              <div
+                className="visa-scene"
+                data-tilt="1"
+                style={css({ background: 'linear-gradient(120deg, #FFE0E4, #FFEFD6)', '--mid': '#FFE8DD' })}
+              >
                 <Img
                   name="parent-lifting-child"
                   alt="Parent lifting a laughing child"
                   sizes="(max-width: 820px) 200px, 230px"
                   style={{ objectPosition: '50% 20%' }}
                 />
-                <span className="glare" aria-hidden></span>
+                <span className="visa-fade" aria-hidden></span>
                 <div
                   className="abs"
                   aria-hidden
@@ -311,35 +267,34 @@ export function VisaRow() {
               </div>
               <h3>
                 <Link href="/family-visa" style={{ color: 'inherit', textDecoration: 'none' }}>
-                  Family visa
+                  Family Visa
                 </Link>
               </h3>
               <p style={{ marginTop: '0.3125rem', color: '#454B6B' }}>
                 Their stay is linked to yours. We plan both together and match the dates.
               </p>
-              <a className="text-link" href="#checklist" data-goal="4" style={{ textDecoration: 'none' }}>
+              <a className="text-link" href="#checklist" data-goal="Family Visa" style={{ textDecoration: 'none', marginRight: '1.25rem' }}>
                 See its papers
                 <ArrowRight size={17} color="#0A2B5E" />
               </a>
-              <Link
-                className="text-link"
-                href="/family-visa"
-                aria-label="Full guide: Family visa"
-                style={{ textDecoration: 'none', marginLeft: '1.25rem' }}
-              >
+              <Link className="text-link" href="/family-visa" aria-label="Full guide: Family Visa" style={{ textDecoration: 'none' }}>
                 Full guide
                 <ArrowRight size={17} color="#0A2B5E" />
               </Link>
             </article>
             <article className="visa-card" id="after-you-land">
-              <div className="visa-scene" data-tilt="1" style={{ background: 'linear-gradient(120deg, #D9F0F3, #FCE6EE)' }}>
+              <div
+                className="visa-scene"
+                data-tilt="1"
+                style={css({ background: 'linear-gradient(120deg, #D9F0F3, #FCE6EE)', '--mid': '#EBEBF1' })}
+              >
                 <Img
                   name="airport-window"
                   alt="Traveller waiting at an airport window as a plane takes off"
                   sizes="(max-width: 820px) 200px, 230px"
                   style={{ objectPosition: '62% 50%' }}
                 />
-                <span className="glare" aria-hidden></span>
+                <span className="visa-fade" aria-hidden></span>
                 <div
                   className="abs paper-chip"
                   aria-hidden

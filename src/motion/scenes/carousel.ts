@@ -2,12 +2,10 @@
 import { calm, clamp, onFrame, part, parts, smooth, rem } from '../ticker';
 
 const HOLD = 4200;
-const GLOW = ['#FFE3C4', '#CDEFDF', '#DEDBFF', '#CCE2FC', '#FFD9E0', '#CBECF1'];
 
 export default function carousel(box: HTMLElement) {
   const still = calm();
   const track = part(box, '.visa-track');
-  const glow = part(box, '.visa-glow');
   const cards = parts(box, '.visa-card');
   const dots = parts(box, '.visa-dot');
   const n = cards.length;
@@ -21,6 +19,7 @@ export default function carousel(box: HTMLElement) {
   let clock = 0;
   let step = 400;
   let current = -1;
+  let drawn = '';
   let over = -1;
   let keys = false;
   let skipClick = false;
@@ -99,7 +98,7 @@ export default function carousel(box: HTMLElement) {
   parts(box, '.visa-arrow').forEach((button) => on(button, 'click', () => swipe(button.classList.contains('prev') ? -1 : 1)));
   dots.forEach((dot, k) => on(dot, 'click', () => swipeTo(k)));
 
-  // a link such as #green-visa opens the row on that visa
+  // a link such as #golden-visa opens the row on that visa
   const byHash = () => {
     const k = cards.findIndex((card) => `#${card.id}` === location.hash);
     if (k >= 0) swipeTo(k);
@@ -118,12 +117,20 @@ export default function carousel(box: HTMLElement) {
     else if (!drag?.on) {
       speed += ((goal - at) * 42 - speed * 13) * s;
       at += speed * s;
+      if (Math.abs(goal - at) < 0.0005 && Math.abs(speed) < 0.005) {
+        at = goal;
+        speed = 0;
+      }
     }
+    // the cards are touched only while they move
+    const pose = `${at.toFixed(4)} ${step}`;
+    if (pose === drawn) return;
+    drawn = pose;
     const lean = clamp(speed * 5, -16, 16);
     cards.forEach((card, k) => {
       const d = ((((k - at + n / 2) % n) + n) % n) - n / 2;
       const away = Math.abs(d);
-      const shown = (1 - 0.12 * smooth(away, 0, 1) - 0.38 * smooth(away, 1.2, 2)) * (1 - smooth(away, 2.35, 2.85));
+      const shown = (1 - 0.12 * smooth(away, 0, 1) - 0.38 * smooth(away, 1.2, 2)) * (1 - smooth(away, 2.02, 2.46));
       card.style.transform = `translate3d(${(d * step).toFixed(2)}px,0,0) perspective(1200px) rotateY(${(-lean).toFixed(2)}deg)`;
       card.style.opacity = shown.toFixed(3);
       card.style.pointerEvents = shown < 0.1 ? 'none' : '';
@@ -133,9 +140,7 @@ export default function carousel(box: HTMLElement) {
       current = now;
       cards.forEach((card, k) => (card.dataset.on = k === now ? '1' : '0'));
       dots.forEach((dot, k) => dot.setAttribute('aria-current', String(k === now)));
-      glow.style.backgroundColor = GLOW[now];
     }
-    dots[now].style.setProperty('--p', still ? '1' : (clock / HOLD).toFixed(3));
   });
   return () => {
     stop();

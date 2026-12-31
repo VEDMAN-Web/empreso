@@ -1,5 +1,5 @@
-/** How the menu bar looks over the homepage flight: day, on the move, or night. Null once past it. */
-export type Tone = 'day' | 'flying' | 'night' | null;
+/** How the menu bar looks over the homepage flight: day, or on the move. Null once past it. */
+export type Tone = 'day' | 'flying' | null;
 
 let tone: Tone = null;
 const listeners = new Set<() => void>();

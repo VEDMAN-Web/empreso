@@ -8,7 +8,6 @@ const scenes = {
   film: () => import('@/motion/scenes/film'),
   carousel: () => import('@/motion/scenes/carousel'),
   passport: () => import('@/motion/scenes/passport'),
-  traffic: () => import('@/motion/scenes/traffic'),
   path: () => import('@/motion/scenes/path'),
   goldCard: () => import('@/motion/scenes/gold-card'),
   boardingPass: () => import('@/motion/scenes/boarding-pass'),

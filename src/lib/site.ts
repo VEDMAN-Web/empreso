@@ -16,17 +16,19 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:30
 export const IS_PUBLIC = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'yes';
 
 export const SERVICES = [
+  { href: '/company-setup', name: 'Company Setup' },
   { href: '/golden-visa', name: 'Golden Visa' },
-  { href: '/green-visa', name: 'Green Visa' },
-  { href: '/work-visa', name: 'Work visa' },
-  { href: '/family-visa', name: 'Family visa' },
-  { href: '/company-setup', name: 'Company setup' },
+  { href: '/work-visa', name: 'Work Visa' },
+  { href: '/family-visa', name: 'Family Visa' },
 ] as const;
 
 export type ServiceHref = (typeof SERVICES)[number]['href'];
 
-/** The five choices in the form, in the order they are shown. Saved with every lead. */
-export const GOALS = ['Invest', 'Work for myself', 'Take a job', 'Start a company', 'Bring my family'] as const;
+/** The choices in the form, in the order they are shown. Saved with every lead. */
+export const GOALS = ['Emirates ID', 'Company Setup', 'Golden Visa', 'Bank Account Opening in Dubai'] as const;
+/** These two join the form only for visitors who come from that visa's page or card. */
+export const ALL_GOALS = [...GOALS, 'Work Visa', 'Family Visa'] as const;
+export type Goal = (typeof ALL_GOALS)[number];
 
 export type NavItem = { href: string; name: string };
 export type Question = { id: string; q: string; a: string };

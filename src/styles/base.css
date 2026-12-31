@@ -188,14 +188,19 @@ a:hover {
 .nav-link:hover::after {
   transform: none;
 }
+/* The plane flies up the logo when the page opens, and again under the mouse. */
 .logo-plane {
   opacity: 0;
-  animation: lgp 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation: lgp 3s 0.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) 2;
 }
 .logo-trail {
   transform-box: fill-box;
   transform-origin: 50% 0;
-  animation: lgt 3s linear infinite;
+  transform: scaleY(0);
+  animation: lgt 3s 0.6s linear 2;
+}
+.header-logo:hover :is(.logo-plane, .logo-trail) {
+  animation-iteration-count: infinite;
 }
 .tick {
   width: 1.125rem;
@@ -279,7 +284,7 @@ a:hover {
   border-color: #a3260b;
 }
 .goal-chip {
-  grid-column: span var(--a, 2);
+  grid-column: span 3;
   min-height: 3.125rem;
   padding: 0.375rem 0.5rem !important;
   border-radius: 0.6875rem;
@@ -302,10 +307,8 @@ a:hover {
 .mobile-only {
   display: none !important;
 }
-@container r (max-width:1080px) {
-  .goal-chip {
-    grid-column: span var(--b, 3);
-  }
+.goal-chip[data-wide] {
+  grid-column: 1 / -1;
 }
 @container r (max-width:820px) {
   .desktop-only {
@@ -478,7 +481,7 @@ a:hover {
   padding: 2rem 0 1.5rem;
   background: radial-gradient(60% 40% at 50% 70%, rgba(84, 50, 112, 0.5), rgba(84, 50, 112, 0) 70%), #0b1330;
 }
-.footer::before {
+.site > main:has(> .start:last-child) + .footer::before {
   content: '';
   position: absolute;
   left: 0;
@@ -604,11 +607,11 @@ a:hover {
 }
 .footer-plane {
   transform: translate(63.125rem, -2.375rem);
-  animation: ftp 10s linear infinite;
+  animation: ftp 10s linear both;
 }
 .footer-wordmark {
   transform: translateX(58.125rem);
-  animation: fth 10s linear infinite;
+  animation: fth 10s linear both;
 }
 .footer-legal {
   display: flex;
@@ -766,7 +769,6 @@ a:hover {
   color: #fff;
 }
 .start > img,
-.start > canvas,
 .start-shade {
   position: absolute;
   inset: 0;
@@ -784,6 +786,11 @@ a:hover {
 }
 .start-cols {
   position: relative;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+/* the last section melts into the footer, so it keeps some room for that */
+.start:last-child > .start-cols {
   padding-top: 2.5rem;
   padding-bottom: 5.5rem;
 }
@@ -813,6 +820,9 @@ a:hover {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   gap: 1rem 0.875rem;
   align-items: start;
+}
+.lead-email {
+  grid-column: 1 / -1;
 }
 .lead-fields .field-error {
   min-height: 1.75rem;
@@ -857,8 +867,12 @@ a:hover {
   animation-play-state: paused !important;
 }
 @container r (max-width:820px) {
-  .start-cols {
+  .start-cols,
+  .start:last-child > .start-cols {
     padding-top: 2.25rem;
+    padding-bottom: 2.75rem;
+  }
+  .start:last-child > .start-cols {
     padding-bottom: 5rem;
   }
   .lead-fields {

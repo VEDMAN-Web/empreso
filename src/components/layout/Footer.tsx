@@ -32,8 +32,8 @@ export function Footer({ more, extraVisa, questions = [] }: Props) {
               <SmallPlane />
             </a>
           </div>
-          <nav className="footer-nav" data-reveal="1" aria-label="Dubai visas">
-            <h3>Dubai visas</h3>
+          <nav className="footer-nav" data-reveal="1" aria-label="Our services">
+            <h3>Our services</h3>
             {[...SERVICES, ...(extraVisa ? [extraVisa] : [])].map(({ href, name }) => (
               <NavLink key={href} href={href}>
                 {name}

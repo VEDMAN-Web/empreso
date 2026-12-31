@@ -4,30 +4,27 @@ import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowRight } from '@/components/ui/Icons';
 import { Img } from '@/components/ui/Img';
-import { Scene } from '@/components/ui/Scene';
-import { css } from '@/lib/css';
 import { setGoal, useGoal } from '@/lib/goal';
-import { CONTACT, GOALS } from '@/lib/site';
+import { CONTACT, GOALS, type Goal } from '@/lib/site';
 
-// how many of the six columns each choice takes, on wide and narrow screens
-const SPANS = [
-  [2, 3],
-  [2, 3],
-  [2, 3],
-  [3, 3],
-  [3, 6],
-];
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-type Props = { title: string; line: string; goal?: number };
+type Props = { title: string; line: string; goal?: Goal };
 
-export function Start({ title, line, goal: first = 0 }: Props) {
+export function Start({ title, line, goal: first }: Props) {
   const goal = useGoal(first);
+  // a visitor who comes from the work or family visa keeps that choice next to the usual four
+  const [extra, setExtra] = useState<Goal | null>(null);
+  if (goal !== extra && !(GOALS as readonly Goal[]).includes(goal)) setExtra(goal);
+  const choices: Goal[] = extra ? [extra, ...GOALS] : [...GOALS];
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [error, setError] = useState<{ at: 'name' | 'phone' | 'send'; text: string } | null>(null);
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState<{ at: 'name' | 'phone' | 'email' | 'send'; text: string } | null>(null);
   const [status, setStatus] = useState<'ready' | 'sending' | 'sent'>('ready');
   const nameField = useRef<HTMLInputElement>(null);
   const phoneField = useRef<HTMLInputElement>(null);
+  const emailField = useRef<HTMLInputElement>(null);
   const sent = status === 'sent';
 
   async function send(ev: FormEvent<HTMLFormElement>) {
@@ -41,6 +38,10 @@ export function Start({ title, line, goal: first = 0 }: Props) {
       phoneField.current?.focus();
       return setError({ at: 'phone', text: 'Please add your full number.' });
     }
+    if (!EMAIL.test(email.trim())) {
+      emailField.current?.focus();
+      return setError({ at: 'email', text: 'Please check your email address.' });
+    }
     setError(null);
     setStatus('sending');
     const trap = new FormData(ev.currentTarget).get('website');
@@ -48,7 +49,7 @@ export function Start({ title, line, goal: first = 0 }: Props) {
       const reply = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, goal: GOALS[goal], page: location.pathname, website: trap }),
+        body: JSON.stringify({ name, phone, email, goal, page: location.pathname, website: trap }),
       });
       if (!reply.ok) throw new Error(String(reply.status));
       setStatus('sent');
@@ -64,12 +65,11 @@ export function Start({ title, line, goal: first = 0 }: Props) {
     setError(null);
     if (sent) setStatus('ready');
   };
-  const wrong = (at: 'name' | 'phone') => (error?.at === at ? error.text : '');
+  const wrong = (at: 'name' | 'phone' | 'email') => (error?.at === at ? error.text : '');
 
   return (
-    <Scene name="traffic" id="start" className="start">
+    <section id="start" className="start">
       <Img name="dubai-night" alt="Dubai at night with gold traffic lights around the city" sizes="100vw" />
-      <canvas aria-hidden />
       <div className="start-shade" aria-hidden />
       <div className="wrap two-col start-cols">
         <div data-reveal="1" aria-live="polite">
@@ -78,23 +78,23 @@ export function Start({ title, line, goal: first = 0 }: Props) {
         </div>
         <form className="lead-form" data-reveal="1" noValidate onSubmit={send}>
           <div>
-            <h3>Get your visa plan</h3>
-            <p>Three quick answers, no papers needed yet.</p>
+            <h3>Get your plan</h3>
+            <p>A few quick answers, no papers needed yet.</p>
           </div>
           <div role="group" aria-labelledby="goal-label">
             <span className="field-label" id="goal-label">
-              I want to
+              I need help with
             </span>
             <div className="goal-grid">
-              {GOALS.map((text, k) => (
+              {choices.map((text) => (
                 <button
                   key={text}
                   className="goal-chip"
                   type="button"
-                  style={css({ '--a': SPANS[k][0], '--b': SPANS[k][1] })}
-                  aria-pressed={k === goal}
+                  data-wide={text === extra ? '1' : undefined}
+                  aria-pressed={text === goal}
                   onClick={() => {
-                    setGoal(k);
+                    setGoal(text);
                     if (sent) setStatus('ready');
                   }}
                 >
@@ -146,6 +146,27 @@ export function Start({ title, line, goal: first = 0 }: Props) {
                 {wrong('phone')}
               </span>
             </div>
+            <div className="lead-email">
+              <label className="field-label" htmlFor="lead-email">
+                Email address
+              </label>
+              <input
+                ref={emailField}
+                className="field"
+                id="lead-email"
+                type="email"
+                autoComplete="email"
+                maxLength={120}
+                placeholder="name@example.com"
+                value={email}
+                aria-invalid={!!wrong('email')}
+                aria-describedby="lead-email-error"
+                onChange={edit(setEmail)}
+              />
+              <span className="field-error" id="lead-email-error" role="alert">
+                {wrong('email')}
+              </span>
+            </div>
           </div>
           {/* Hidden from people. Bots fill it in, and the server then drops the message. */}
           <label className="lead-trap" aria-hidden>
@@ -171,6 +192,6 @@ export function Start({ title, line, goal: first = 0 }: Props) {
           </div>
         </form>
       </div>
-    </Scene>
+    </section>
   );
 }

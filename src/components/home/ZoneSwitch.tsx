@@ -55,7 +55,7 @@ export function ZoneSwitch() {
             </div>
             <p className="zone-best">{zone.best}</p>
             <p className="zone-own">{zone.own}</p>
-            <a className="btn btn-navy" data-magnet="1" data-goal="3" href="#start">
+            <a className="btn btn-navy" data-magnet="1" data-goal="Company Setup" href="#start">
               Plan my company
               <span className="btn-arrow" aria-hidden>
                 <ArrowRight size={14} color="#3A2503" />
@@ -71,14 +71,6 @@ export function ZoneSwitch() {
                     stroke={open ? ROWS[k].colour : '#9298B5'}
                     strokeWidth="2.5"
                     strokeDasharray={open ? '9 3' : '3 9'}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <path
-                    d={ROWS[k].line}
-                    stroke={open ? '#FFD982' : 'transparent'}
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    strokeDasharray="1 209"
                     vectorEffect="non-scaling-stroke"
                   />
                 </g>

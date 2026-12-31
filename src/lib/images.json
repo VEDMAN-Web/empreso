@@ -2,161 +2,282 @@
   "advisor-meeting": {
     "width": 1280,
     "height": 720,
-    "widths": [480, 800, 1280]
+    "widths": [
+      480,
+      800,
+      1280
+    ]
   },
   "airport-traveller": {
     "width": 2400,
     "height": 1600,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "airport-window": {
     "width": 2400,
     "height": 1601,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "burj-al-arab": {
     "width": 2400,
     "height": 1601,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "company-handshake": {
     "width": 1419,
     "height": 946,
-    "widths": [480, 800, 1200, 1419]
+    "widths": [
+      480,
+      800,
+      1200,
+      1419
+    ]
   },
   "company-plan": {
     "width": 1599,
     "height": 899,
-    "widths": [480, 800, 1200, 1599]
+    "widths": [
+      480,
+      800,
+      1200,
+      1599
+    ]
   },
   "company-signing": {
     "width": 1479,
     "height": 986,
-    "widths": [480, 800, 1200, 1479]
+    "widths": [
+      480,
+      800,
+      1200,
+      1479
+    ]
   },
   "company-team": {
     "width": 1600,
     "height": 900,
-    "widths": [480, 800, 1200, 1600]
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
   },
   "couple-with-son": {
     "width": 1600,
     "height": 1652,
-    "widths": [480, 800, 1200, 1600]
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
   },
   "downtown-dubai": {
     "width": 2400,
     "height": 1601,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "dubai-marina": {
     "width": 2400,
     "height": 1348,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "dubai-night": {
     "width": 2400,
     "height": 1603,
-    "widths": [480, 800, 1200, 1800, 2400]
-  },
-  "employee-desk": {
-    "width": 1200,
-    "height": 840,
-    "widths": [480, 800, 1200]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "family-dubai-beach": {
     "width": 1599,
     "height": 939,
-    "widths": [480, 800, 1200, 1599]
+    "widths": [
+      480,
+      800,
+      1200,
+      1599
+    ]
   },
   "family-park": {
     "width": 1450,
     "height": 950,
-    "widths": [480, 800, 1200, 1450]
+    "widths": [
+      480,
+      800,
+      1200,
+      1450
+    ]
   },
   "father-baby": {
     "width": 1170,
     "height": 1007,
-    "widths": [480, 800, 1170]
+    "widths": [
+      480,
+      800,
+      1170
+    ]
   },
   "father-daughters": {
     "width": 1600,
     "height": 1099,
-    "widths": [480, 800, 1200, 1600]
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
   },
-  "film-poster": {
+  "film-cover": {
     "width": 1920,
     "height": 1080,
-    "widths": [480, 800, 1200, 1920]
-  },
-  "freelancer": {
-    "width": 1000,
-    "height": 1067,
-    "widths": [480, 800, 1000]
-  },
-  "freelancer-home": {
-    "width": 1250,
-    "height": 1067,
-    "widths": [480, 800, 1250]
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
   },
   "golden-dining-room": {
     "width": 2400,
     "height": 1620,
-    "widths": [480, 800, 1200, 1800, 2400]
-  },
-  "green-desk": {
-    "width": 2400,
-    "height": 3598,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "jbr-beach": {
     "width": 2400,
     "height": 3598,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "job-offer-signing": {
     "width": 2400,
     "height": 1604,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "marina-dusk": {
     "width": 2400,
     "height": 1350,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "palm-jumeirah": {
     "width": 2400,
     "height": 1800,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "parent-lifting-child": {
     "width": 2400,
     "height": 1601,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "parents-children-forest": {
     "width": 980,
     "height": 739,
-    "widths": [480, 800, 980]
+    "widths": [
+      480,
+      800,
+      980
+    ]
   },
   "parents-lifting-toddler": {
     "width": 1430,
     "height": 999,
-    "widths": [480, 800, 1200, 1430]
-  },
-  "professional": {
-    "width": 2275,
-    "height": 2599,
-    "widths": [480, 800, 1200, 1800, 2275]
+    "widths": [
+      480,
+      800,
+      1200,
+      1430
+    ]
   },
   "signing-papers": {
     "width": 2400,
     "height": 1350,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   },
   "umm-suqeim-coast": {
     "width": 2400,
     "height": 1601,
-    "widths": [480, 800, 1200, 1800, 2400]
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ]
   }
 }

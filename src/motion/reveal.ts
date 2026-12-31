@@ -24,7 +24,7 @@ function countUp(el: Element, delay = 0) {
 const EASE = 'cubic-bezier(.2,.85,.2,1)';
 
 /** Sections, headings and numbers come alive once, as they scroll into view. */
-export function reveal(root: HTMLElement, tilted: boolean) {
+export function reveal(root: HTMLElement) {
   if (calm()) return () => {};
   const items = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal], [data-words="1"], [data-count]'));
   const below = items.filter((el) => el.getBoundingClientRect().top > innerHeight * 0.96);
@@ -32,10 +32,8 @@ export function reveal(root: HTMLElement, tilted: boolean) {
     if (el.dataset.words) el.dataset.words = '0';
     if (el.dataset.in) el.dataset.in = '0';
   });
-  const from = tilted
-    ? { opacity: 0, transform: 'perspective(1100px) translateY(90px) rotateX(-24deg) scale(.94)' }
-    : { opacity: 0, transform: 'translateY(56px)' };
-  const to = { opacity: 1, transform: tilted ? 'perspective(1100px)' : 'none' };
+  const from = { opacity: 0, transform: 'translateY(40px)' };
+  const to = { opacity: 1, transform: 'none' };
   const watch = new IntersectionObserver(
     (entries) => {
       let order = 0;
@@ -51,13 +49,13 @@ export function reveal(root: HTMLElement, tilted: boolean) {
           return Array.from(el.children).forEach((child, i) =>
             child.animate(
               [
-                { opacity: 0, transform: 'translateY(46px) scale(.94)' },
+                { opacity: 0, transform: 'translateY(36px)' },
                 { opacity: 1, transform: 'none' },
               ],
               { duration: 800, delay: i * 85, easing: 'cubic-bezier(.2,.9,.2,1)', fill: 'backwards' },
             ),
           );
-        el.animate([from, to], { duration: tilted ? 1050 : 850, delay: order++ * 100, easing: EASE, fill: 'backwards' });
+        el.animate([from, to], { duration: 700, delay: order++ * 80, easing: EASE, fill: 'backwards' });
       });
     },
     { threshold: 0.1 },

@@ -55,8 +55,8 @@ async function List() {
           {list.length} {list.length === 1 ? 'lead' : 'leads'}, {fresh} to contact
         </h1>
         <Help>
-          Every form sent from the website lands here, newest first. Tap a number to open WhatsApp. Press Contacted after you write to the
-          person. Times are Dubai time.
+          Every form sent from the website lands here, newest first. Tap a number to open WhatsApp, or an email address to write an email.
+          Press Contacted after you write to the person. Times are Dubai time.
         </Help>
         <span className="leads-tools">
           <a className="btn btn-white" href="/api/leads/csv">
@@ -71,13 +71,14 @@ async function List() {
       </div>
       {list.length === 0 && <p className="leads-card">No leads yet. The first form that somebody sends shows up here.</p>}
       <ul className="leads-list">
-        {list.map(({ _id, name, phone, goal, page, at, contacted }) => (
+        {list.map(({ _id, name, phone, email, goal, page, at, contacted }) => (
           <li key={String(_id)} className="leads-card" data-done={contacted ? '1' : undefined}>
             <div>
               <b>{name}</b>
               <a href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">
                 {phone}
               </a>
+              {email && <a href={`mailto:${email}`}>{email}</a>}
             </div>
             <div>
               <b>{goal}</b>

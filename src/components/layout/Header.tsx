@@ -18,7 +18,7 @@ export function Header({ items, current, home = false, dark = false }: Props) {
     const update = () => {
       const scrolled = scrollY > 20;
       const tone = getTone();
-      const overFlight = { day: '0', flying: '2', night: '3' } as const;
+      const overFlight = { day: '0', flying: '2' } as const;
       header.dataset.on = open ? '1' : tone ? overFlight[tone] : scrolled ? '1' : dark ? '3' : '0';
       const share = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
       header.style.setProperty('--sp', Math.min(1, share).toFixed(4));
