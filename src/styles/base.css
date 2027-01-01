@@ -592,6 +592,12 @@ a:hover {
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
+.footer-ask {
+  padding: 0.5rem 0 0.875rem;
+}
+.footer-ask .btn {
+  margin-top: 1.125rem;
+}
 .footer-wings {
   display: block;
   width: 100%;

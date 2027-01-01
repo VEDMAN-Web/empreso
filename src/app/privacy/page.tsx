@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 });
 
 export default function Privacy() {
-  const contact = CONTACT.email || CONTACT.whatsapp || '[Email]';
+  const contact = CONTACT.email || CONTACT.whatsapp;
   return (
     <Shell>
       <article className="plain wrap" id="top">
@@ -34,7 +34,10 @@ export default function Privacy() {
         <h2>Cookies</h2>
         <p>This website sets no advertising or tracking cookies.</p>
         <h2>Your choices</h2>
-        <p>Ask us to show, correct or delete what we hold about you. Write to {contact}.</p>
+        <p>
+          Ask us to show, correct or delete what we hold about you.{' '}
+          {contact ? `Write to ${contact}.` : 'Tell us through the form on this site.'}
+        </p>
         <a className="btn btn-navy" href="/#start">
           Talk to an advisor
         </a>

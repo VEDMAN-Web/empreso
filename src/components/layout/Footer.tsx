@@ -6,16 +6,15 @@ import { ContactIcons, FooterWordmark } from './FooterArt';
 const digits = CONTACT.whatsapp.replace(/\D/g, '');
 
 const REACH = [
-  { icon: ContactIcons.whatsapp, label: 'WhatsApp', text: CONTACT.whatsapp, href: `https://wa.me/${digits}`, missing: '[WhatsApp number]' },
-  { icon: ContactIcons.email, label: 'Email', text: CONTACT.email, href: `mailto:${CONTACT.email}`, missing: '[Email]' },
+  { icon: ContactIcons.whatsapp, label: 'WhatsApp', text: CONTACT.whatsapp, href: `https://wa.me/${digits}` },
+  { icon: ContactIcons.email, label: 'Email', text: CONTACT.email, href: `mailto:${CONTACT.email}` },
   {
     icon: ContactIcons.office,
     label: 'Office',
     text: CONTACT.office && `${CONTACT.office}, Dubai`,
     href: '',
-    missing: '[Office address], Dubai',
   },
-];
+].filter(({ text }) => text);
 
 type Props = { more: NavItem[]; extraVisa?: NavItem; questions?: Question[] };
 
@@ -50,13 +49,22 @@ export function Footer({ more, extraVisa, questions = [] }: Props) {
           </nav>
           <div className="footer-contact" data-reveal="1">
             <h3>Reach us</h3>
+            {/* until Empreso sends its number, email and office, people reach it through the form */}
+            {REACH.length === 0 && (
+              <div className="footer-ask">
+                <p>Tell us what you need. An advisor replies on WhatsApp.</p>
+                <NavLink className="btn footer-top" href="/#start">
+                  Talk to an advisor
+                </NavLink>
+              </div>
+            )}
             <ul>
-              {REACH.map(({ icon, label, text, href, missing }) => (
+              {REACH.map(({ icon, label, text, href }) => (
                 <li key={label}>
                   <span aria-hidden>{icon}</span>
                   <div>
                     <small>{label}</small>
-                    <b>{text && href ? <a href={href}>{text}</a> : text || missing}</b>
+                    <b>{href ? <a href={href}>{text}</a> : text}</b>
                   </div>
                 </li>
               ))}

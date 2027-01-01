@@ -31,7 +31,7 @@ npm run dev                   # http://localhost:3000
 
 ## Before launch
 
-1. Fill in the four empty values in `src/lib/site.ts`. Until then the footer shows [placeholders].
+1. Fill in the four empty values in `src/lib/site.ts`. Until then the footer shows a button to the form instead.
 2. Replace the placeholder film with the real one (`src/components/home/Film.tsx`).
 3. Ask an adviser at Empreso to read the visa facts, and a lawyer to read `/privacy`.
-4. Run `deploy/setup.sh` with the real address, set `NEXT_PUBLIC_SITE_URL` to it and `NEXT_PUBLIC_ALLOW_INDEXING=yes` in `/etc/empreso.env`, then run `/opt/empreso/repo/deploy/update.sh again`.
+4. Run `deploy/domain.sh empreso.ae www.empreso.ae <old address>`. It makes the first address the real one, sends the others to it and opens the site to Google.
